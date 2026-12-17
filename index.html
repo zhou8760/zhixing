@@ -1,0 +1,1444 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=5,viewport-fit=cover">
+<meta name="theme-color" content="#315b49">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="知行哲学">
+<meta name="format-detection" content="telephone=no">
+<title>知行哲学</title>
+<style>
+:root{
+  --bg:#f4f2eb;--paper:#fffefa;--green:#315b49;--deep:#243d33;
+  --ink:#28362f;--muted:#6b7770;--gold:#b58b4b;--line:#e8e4d9;--soft:#f3eee3;
+  --sb:env(safe-area-inset-bottom,0px);
+  --st:env(safe-area-inset-top,0px);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased;overscroll-behavior-y:none}
+button{font-family:inherit;font-size:inherit;cursor:pointer;min-height:44px;border:0;background:none;color:inherit}
+button:active{opacity:.72}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+input,textarea,select{font-family:inherit;font-size:16px}
+.app{max-width:480px;min-height:100vh;min-height:100dvh;margin:auto;padding-bottom:calc(82px + var(--sb))}
+header{padding:calc(16px + var(--st)) 18px 10px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{font:600 25px Georgia,serif;letter-spacing:2px}
+.sub{font-size:10px;color:var(--muted);margin-top:5px}
+.badge{font-size:10px;background:#e5ebe5;color:var(--green);padding:7px 10px;border-radius:20px;white-space:nowrap}
+main{padding:8px 16px 4px}
+.page{display:none}.page.active{display:block}
+.hero{border-radius:18px;background:linear-gradient(135deg,#29483c,#607766);color:#fff;padding:22px 20px;position:relative;overflow:hidden}
+.hero:after{content:"知";position:absolute;right:12px;top:-28px;font:150px Georgia,serif;color:#ffffff12}
+.eyebrow{font-size:10px;letter-spacing:2px;color:#e4d3af}
+.hero h1{font:500 25px/1.5 Georgia,serif;margin:11px 0 7px}
+.hero p{font-size:12px;line-height:1.8;color:#e5ebe5;margin:0 0 15px;max-width:310px}
+.btn{border:0;background:#e7d6b2;color:#34483d;border-radius:22px;padding:10px 15px;font-size:12px;font-weight:650}
+.section{display:flex;align-items:center;justify-content:space-between;margin:22px 2px 11px}
+.section h2{font-size:17px;margin:0}
+.muted{font-size:10px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.grid button{border:1px solid var(--line);border-radius:12px;background:var(--paper);padding:12px 2px;font-size:11px;color:var(--ink)}
+.grid b{display:block;font-size:20px;font-weight:400;margin-bottom:5px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:13px;padding:14px;margin-bottom:9px}
+.card h3{font-size:14px;margin:0 0 6px}
+.card p{font-size:11px;line-height:1.75;color:var(--muted);margin:0}
+.tag{display:inline-block;margin-top:8px;background:var(--soft);color:#8b7047;padding:4px 7px;border-radius:8px;font-size:10px}
+.quote{padding:15px 16px;background:#eeece4;border-left:3px solid var(--gold);border-radius:0 12px 12px 0;font:15px/1.8 Georgia,serif;color:#48564d}
+.quote small{display:block;font:10px sans-serif;color:var(--muted);margin-top:7px}
+.search{width:100%;padding:12px;border:1px solid var(--line);border-radius:11px;background:var(--paper);margin:5px 0 12px;outline:none}
+.chips{display:flex;gap:7px;overflow-x:auto;margin-bottom:12px;padding-bottom:2px;-webkit-overflow-scrolling:touch}
+.chips::-webkit-scrollbar{display:none}
+.chip{white-space:nowrap;border:1px solid var(--line);border-radius:18px;background:var(--paper);padding:7px 11px;font-size:11px;color:var(--muted);min-height:0}
+.chip.active{background:var(--green);color:#fff;border-color:var(--green)}
+.course{display:flex;gap:11px;align-items:center}
+.cover{width:70px;min-width:70px;height:69px;border-radius:9px;background:linear-gradient(145deg,#c9b58e,#849681);display:grid;place-items:center;color:#fff;font:25px Georgia,serif}
+.cover.alt{background:linear-gradient(145deg,#b5a58e,#657b70)}
+.concept{cursor:pointer}
+.concept-head{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.arrow{color:var(--gold);font-size:17px;transition:transform .2s}
+.detail{display:none;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:15px;margin:10px 0;scroll-margin-top:14px}
+.detail.show{display:block}
+.detail h3{margin:0;font-size:17px}
+.detail p,.detail li{font-size:12px;line-height:1.85;color:#56635b}
+.detail h4{font-size:12px;margin:13px 0 4px}
+.detail ul{padding-left:18px;margin:5px 0}
+.detail-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:9px;flex-wrap:wrap}
+.relation{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.relation button{border:1px solid var(--line);background:#f8f6f0;border-radius:9px;padding:9px;font-size:11px;color:var(--green);min-height:0;text-align:left}
+.relation button b{display:block;font-size:11px;font-weight:600}
+.relation button span{display:block;font-size:10px;color:var(--muted);margin-top:2px}
+.chat{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px;min-height:210px;max-height:50vh;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.bubble{padding:10px 12px;border-radius:12px;font-size:12px;line-height:1.8;margin:0 0 9px;max-width:95%;white-space:pre-wrap;word-break:break-word}
+.bot{background:#edf0e9}
+.user{background:#e9dfcd;margin-left:auto}
+.typing{opacity:.65;font-style:italic}
+.askrow{display:flex;gap:7px;margin-top:10px}
+.askrow input{flex:1;min-width:0;border:1px solid var(--line);border-radius:22px;padding:12px}
+.askrow button{border-radius:22px;background:var(--green);color:#fff;padding:0 16px;min-height:44px}
+textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:11px;background:var(--paper);line-height:1.7}
+#noteInput{height:125px}
+.note{font-size:10px;color:var(--muted);line-height:1.7;margin:10px 2px}
+.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ghost{border:1px solid var(--line);background:var(--paper);color:var(--green);border-radius:22px;padding:9px 14px;font-size:12px}
+.linkbtn{border:0;background:none;color:var(--gold);font-size:11px;padding:6px 2px;min-height:0}
+.bar{height:8px;border-radius:8px;background:#ece9df;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--green));border-radius:8px;transition:width .35s ease}
+.tick{display:none;margin-left:6px;color:var(--green);font-size:12px;font-weight:700}
+.card.read .tick{display:inline}
+.card.read{border-color:#d9e3d9;background:#fbfdf9}
+.empty{font-size:12px;color:var(--muted);text-align:center;padding:18px 0}
+nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(480px,100%);background:rgba(255,254,250,.96);backdrop-filter:saturate(180%) blur(14px);-webkit-backdrop-filter:saturate(180%) blur(14px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);z-index:30;padding:6px 2px calc(4px + var(--sb))}
+nav button{border:0;background:none;color:#89918a;font-size:10px;line-height:1.2;min-height:0;padding:6px 0}
+nav span{display:block;font-size:20px;margin-bottom:2px;line-height:1}
+nav button.active{color:var(--green);font-weight:700}
+#toast{position:fixed;left:50%;bottom:calc(96px + var(--sb));transform:translate(-50%,8px);background:var(--deep);color:#fff;padding:10px 16px;border-radius:22px;font-size:12px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:50;max-width:80%;text-align:center}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+.status{display:inline-block;font-size:10px;padding:3px 7px;border-radius:6px;margin-left:6px;vertical-align:middle;font-weight:600}
+.status.ok{background:#e3f0e3;color:#2e6b3e}
+.status.todo{background:#f3eee3;color:#8b7047}
+.source-item{border-left:2px solid var(--line);padding:8px 10px;margin:6px 0;background:#faf8f3;border-radius:0 8px 8px 0}
+.source-item .src-type{font-size:10px;color:var(--muted)}
+.source-item p{margin:4px 0 0;font-size:12px;line-height:1.7;color:#4a564f}
+.source-item .src-note{font-size:10px;color:var(--muted);margin-top:4px;line-height:1.6}
+.case-card{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:7px 0;background:#fdfcf8}
+.case-card h5{margin:0 0 4px;font-size:12px;font-weight:600}
+.case-card p{margin:0;font-size:12px;line-height:1.75;color:#56635b}
+.case-card .src-note{margin-top:6px;font-size:10px;color:var(--muted)}
+.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:4px}
+.stat{background:var(--paper);border:1px solid var(--line);border-radius:11px;padding:11px 8px;text-align:center}
+.stat b{display:block;font-size:20px;font-weight:500;color:var(--green)}
+.stat span{font-size:10px;color:var(--muted)}
+.log-item{font-size:11px;color:var(--muted);padding:6px 0;border-bottom:1px dashed var(--line);line-height:1.5}
+.log-item:last-child{border-bottom:0}
+.log-item b{color:var(--ink);font-weight:500}
+.form-card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px;margin:9px 0}
+.form-row{margin-bottom:8px}
+.form-row label{display:block;font-size:11px;color:var(--muted);margin-bottom:4px}
+.form-row input,.form-row select,.form-row textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:9px;background:var(--paper)}
+.form-row textarea{height:64px;resize:vertical}
+.course-card{padding:0;overflow:hidden}
+.course-head{display:flex;gap:11px;align-items:center;padding:14px;cursor:pointer}
+.course-head .course-info{flex:1;min-width:0}
+.course-head h3{font-size:14px;margin:0 0 4px}
+.course-head p{font-size:11px;line-height:1.6;margin:0;color:var(--muted)}
+.course-meta{display:flex;align-items:center;gap:8px;margin-top:6px;flex-wrap:wrap;font-size:10px;color:var(--muted)}
+.course-body{display:none;padding:0 14px 14px;border-top:1px solid var(--line)}
+.course-card.open .course-body{display:block}
+.course-card.open .arrow{transform:rotate(90deg)}
+.episode{border:1px solid var(--line);border-radius:9px;padding:9px 10px;margin:7px 0;background:#faf8f3}
+.episode h5{margin:0 0 3px;font-size:12px;font-weight:600}
+.episode .ep-url{font-size:10px;color:var(--green);word-break:break-all;margin-top:3px}
+.episode .ep-note{font-size:10px;color:var(--muted);margin-top:3px;line-height:1.5}
+.episode .ep-row{display:flex;justify-content:space-between;align-items:center;margin-top:6px;gap:6px}
+.course-note{font-size:10px;color:var(--muted);line-height:1.6;margin:8px 0}
+.chip-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:9px}
+.mini-chip{border:1px solid var(--line);border-radius:14px;background:var(--paper);padding:5px 9px;font-size:11px;color:var(--muted);min-height:0}
+.mini-chip.active{background:var(--green);color:#fff;border-color:var(--green)}
+.danger{color:#9a4a3a;border-color:#e8d5cf}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+  <div><div class="brand">知行哲学</div><div class="sub">在哲学中认识自己，理解世界</div></div>
+  <div class="badge">MVP · V0.6</div>
+</header>
+
+<main>
+<section id="home" class="page active">
+  <div class="hero">
+    <div class="eyebrow">PHILOSOPHY · LEARNING</div>
+    <h1>让哲学走进生活，<br>让思考成为习惯。</h1>
+    <p>以哲学问题为入口，把课程、概念、思考练习和个人笔记连接起来。</p>
+    <button class="btn" data-go="knowledge">开始今天的学习 →</button>
+  </div>
+
+  <div class="section"><h2>学习入口</h2><span class="muted">选择一种方式开始</span></div>
+  <div class="grid">
+    <button data-go="courses"><b>▤</b>课程</button>
+    <button data-go="knowledge"><b>◈</b>知识库</button>
+    <button data-go="assistant"><b>✳</b>AI问答</button>
+    <button data-go="notes"><b>✎</b>学习中心</button>
+  </div>
+
+  <div class="section"><h2>学习进度</h2><span class="muted" id="progressText">0 / 4</span></div>
+  <div class="card">
+    <div class="bar"><i id="progressBar"></i></div>
+    <p style="margin-top:9px">已浏览的概念、笔记和学习记录都保存在本机，方便下次继续。</p>
+  </div>
+
+  <div class="section"><h2>阳明心学 · 入门路径</h2><span class="muted">专题 01</span></div>
+  <div id="homePath"></div>
+
+  <div class="section"><h2>今日思考</h2><span class="muted" id="today"></span></div>
+  <div class="quote"><span id="dailyText"></span><small>知行哲学 · 思考提示，非教授原话</small></div>
+</section>
+
+<section id="courses" class="page">
+  <div class="section"><h2>课程中心</h2><span class="muted">索引 + 来源管理</span></div>
+  <input class="search" id="courseSearch" placeholder="搜索课程主题或关键词" autocomplete="off">
+  <div class="chips" id="courseChips">
+    <button class="chip active" data-cat="all">全部</button>
+    <button class="chip" data-cat="cn">中国哲学</button>
+    <button class="chip" data-cat="dao">道家</button>
+    <button class="chip" data-cat="chan">佛学</button>
+    <button class="chip" data-cat="west">西方哲学</button>
+  </div>
+
+  <div class="row" style="margin-bottom:10px">
+    <button class="ghost" id="addCourseBtn">＋ 添加课程来源</button>
+    <button class="linkbtn" id="toggleVerifyHelp">什么是“已核实”？</button>
+  </div>
+  <div class="card" id="verifyHelp" style="display:none">
+    <p><b>已核实</b>：你亲自看过该课程/讲次，确认了标题、讲师、平台、链接、发布时间可访问，且内容与主题相符。</p>
+    <p style="margin-top:7px"><b>待核实</b>：主题索引或他人转述，尚未逐项确认。AI 助手在“王德峰思想线索”一层只引用你标记为已核实的来源。</p>
+  </div>
+
+  <form id="addCourseForm" class="form-card" style="display:none">
+    <div class="form-row"><label>课程标题</label><input name="title" required placeholder="例如：阳明心学十讲"></div>
+    <div class="form-row"><label>主题</label><input name="topic" placeholder="例如：心即理 · 知行合一"></div>
+    <div class="form-row"><label>分类</label>
+      <select name="category">
+        <option value="cn">中国哲学</option>
+        <option value="dao">道家</option>
+        <option value="chan">佛学</option>
+        <option value="west">西方哲学</option>
+      </select>
+    </div>
+    <div class="form-row"><label>讲师</label><input name="lecturer" placeholder="例如：王德峰"></div>
+    <div class="form-row"><label>来源平台</label><input name="platform" placeholder="例如：某视频平台 / 校内课程"></div>
+    <div class="form-row"><label>关联概念</label>
+      <select name="concept">
+        <option value="">（不指定）</option>
+        <option value="心即理">心即理</option>
+        <option value="知行合一">知行合一</option>
+        <option value="致良知">致良知</option>
+        <option value="事上磨炼">事上磨炼</option>
+      </select>
+    </div>
+    <div class="form-row"><label>备注</label><textarea name="note" placeholder="来源是否可访问、授权状态、待核实项……"></textarea></div>
+    <div class="row">
+      <button type="submit" class="btn">保存课程</button>
+      <button type="button" class="ghost" id="cancelAddCourse">取消</button>
+    </div>
+  </form>
+
+  <div id="courseList"></div>
+  <p class="empty" id="courseEmpty" style="display:none">没有匹配的课程主题。</p>
+  <p class="note">说明：初始四条是主题索引占位，不代表存在同名完整课程。课程来源、讲次、链接和核实状态由你逐项填写并保存在本机。未核实前不提供搬运或下载。</p>
+</section>
+
+<section id="knowledge" class="page">
+  <div class="section"><h2>阳明心学知识库</h2><span class="muted">专题 01 · 4 个概念</span></div>
+  <input class="search" id="conceptSearch" placeholder="搜索概念或关键词" autocomplete="off">
+  <div id="conceptList"></div>
+  <p class="empty" id="conceptEmpty" style="display:none">没有匹配的概念。</p>
+  <div id="conceptDetail" class="detail"></div>
+
+  <div class="section"><h2>概念关系</h2><span class="muted">学习路径示意</span></div>
+  <div class="card">
+    <p style="margin-bottom:10px">可先从“心即理”理解心学立场，再学习“知行合一”，以“致良知”说明实践方向，最后通过“事上磨炼”回到现实生活。</p>
+    <div class="relation">
+      <button data-related="心即理"><b>心即理</b><span>心学立场</span></button>
+      <button data-related="知行合一"><b>知行合一</b><span>核心命题</span></button>
+      <button data-related="致良知"><b>致良知</b><span>实践方向</span></button>
+      <button data-related="事上磨炼"><b>事上磨炼</b><span>实践方法</span></button>
+    </div>
+  </div>
+  <p class="note">以上是便于初学的教学组织方式，不等同于严格的历史思想发展顺序。原典引文与版本页码在正式版校勘后补充；本版“原典线索”均标注为待核对。</p>
+</section>
+
+<section id="assistant" class="page">
+  <div class="section"><h2>AI 哲学助手</h2><span class="muted">三层结构 · 本地演示</span></div>
+  <div class="chips" id="quickAsk">
+    <button class="chip" data-ask="知行合一怎么理解？">知行合一怎么理解？</button>
+    <button class="chip" data-ask="良知和一时情绪有什么区别？">良知与情绪</button>
+    <button class="chip" data-ask="事上磨炼如何用于工作？">事上磨炼怎么用</button>
+    <button class="chip" data-ask="心即理是不是主观唯心？">心即理是主观吗</button>
+  </div>
+  <div class="chat" id="chat"></div>
+  <div class="askrow">
+    <input id="question" placeholder="输入问题，例如：知行合一" autocomplete="off">
+    <button id="askBtn">提问</button>
+  </div>
+  <div class="row" style="margin-top:10px"><button class="linkbtn" id="clearChat">清空对话</button></div>
+  <p class="note">回答按三层组织：①王德峰思想线索——只引用你在“课程”页标记为已核实的来源，没有时明确说明不做推测；②其他哲学观点——概括性整理，非原文引述；③现实应用——可执行的生活练习。当前版本是本地演示逻辑，未连接真实大模型。</p>
+</section>
+
+<section id="notes" class="page">
+  <div class="section"><h2>个人学习中心</h2><span class="muted">保存在当前浏览器</span></div>
+
+  <div class="stat-grid">
+    <div class="stat"><b id="statRead">0</b><span>已读概念</span></div>
+    <div class="stat"><b id="statNotes">0</b><span>笔记</span></div>
+    <div class="stat"><b id="statLog">0</b><span>学习记录</span></div>
+  </div>
+
+  <div class="section"><h2 id="noteFormTitle">写笔记</h2><span class="muted" id="noteEditing"></span></div>
+  <textarea id="noteInput" placeholder="记录课程收获、疑问或生活中的观察……&#10;可以用【知行合一】这样的开头标记它属于哪个概念。"></textarea>
+  <div class="row" style="margin-top:9px">
+    <button class="btn" id="saveNoteBtn">保存笔记</button>
+    <button class="ghost" id="cancelEditBtn" style="display:none">取消编辑</button>
+  </div>
+
+  <div class="section"><h2>笔记</h2><span class="muted" id="noteCount">0 条</span></div>
+  <div class="chip-row" id="noteFilter">
+    <button class="mini-chip active" data-filter="all">全部</button>
+    <button class="mini-chip" data-filter="心即理">心即理</button>
+    <button class="mini-chip" data-filter="知行合一">知行合一</button>
+    <button class="mini-chip" data-filter="致良知">致良知</button>
+    <button class="mini-chip" data-filter="事上磨炼">事上磨炼</button>
+    <button class="mini-chip" data-filter="__none__">未归类</button>
+  </div>
+  <div id="savedNotes"></div>
+
+  <div class="section"><h2>最近学习记录</h2><span class="muted">最近 12 条</span></div>
+  <div class="card" id="logList"></div>
+
+  <div class="section"><h2>数据管理</h2><span class="muted">本机导出</span></div>
+  <div class="row">
+    <button class="ghost" id="exportAll">导出全部数据</button>
+    <button class="ghost danger" id="clearAll">清空全部数据</button>
+  </div>
+  <p class="note">笔记与学习记录保存在当前设备的浏览器本地存储中。清除浏览器数据或更换设备可能导致丢失。正式版再增加账号同步与云端导出。</p>
+</section>
+</main>
+
+<nav>
+  <button data-id="home" class="active"><span>⌂</span>首页</button>
+  <button data-id="courses"><span>▤</span>课程</button>
+  <button data-id="knowledge"><span>◈</span>知识</button>
+  <button data-id="assistant"><span>✳</span>AI问答</button>
+  <button data-id="notes"><span>✎</span>学习</button>
+</nav>
+</div>
+
+<div id="toast"></div>
+
+<script>
+(function(){
+'use strict';
+
+var $ = function(s, r){ return (r || document).querySelector(s); };
+var $$ = function(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+function esc(s){
+  return String(s).replace(/[&<>"']/g, function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+  });
+}
+function uid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+
+var store = {
+  get: function(key, fallback){
+    try{
+      var v = localStorage.getItem(key);
+      return v === null ? fallback : JSON.parse(v);
+    }catch(e){ return fallback; }
+  },
+  set: function(key, value){
+    try{ localStorage.setItem(key, JSON.stringify(value)); }catch(e){}
+  }
+};
+
+var toastTimer;
+function toast(msg){
+  var el = $('#toast');
+  if(!el) return;
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ el.classList.remove('show'); }, 1800);
+}
+
+function go(id, scroll){
+  var target = document.getElementById(id);
+  if(!target) return;
+  $$('.page').forEach(function(p){ p.classList.toggle('active', p === target); });
+  $$('nav button').forEach(function(b){ b.classList.toggle('active', b.dataset.id === id); });
+  store.set('zx06_page', id);
+  if(scroll !== false) window.scrollTo(0, 0);
+}
+
+function fmtTime(iso){
+  var d = new Date(iso);
+  if(isNaN(d.getTime())) return '';
+  var now = new Date();
+  var pad = function(n){ return n < 10 ? '0' + n : '' + n; };
+  if(d.toDateString() === now.toDateString()) return '今天 ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+  return (d.getMonth() + 1) + '月' + d.getDate() + '日 ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+}
+
+/* ---------- 数据 ---------- */
+
+var ORDER = ['心即理', '知行合一', '致良知', '事上磨炼'];
+
+var CONCEPTS = {
+  '心即理': {
+    tag: '基本命题',
+    brief: '心与天理的关系；心不是任性欲望。',
+    keywords: ['心', '理', '天理', '主观', '任性', '欲望', '唯心', '外在', '心即理', '陆九渊'],
+    explanation: [
+      { h: '命题说了什么', p: '“心即理”主张心与理不是两件外在的东西。理不在心之外被单独寻得，而是心的本然条理。这一命题把修养的着眼点从“向外穷索”转向“回到自心”。' },
+      { h: '“心”指什么', p: '这里的“心”不是指情绪、欲望或一时的念头。心学语境中的“心”更接近人的道德觉知与判断能力，包含“意”“知”“良知”等层面。把“心”理解为“我想怎样就怎样”，是常见的误读。' },
+      { h: '为什么重要', p: '如果理在心外，学习理就是积累外在知识；如果理在心，修养就要求人反观自己的动机与判断。这一转向直接影响了“知行合一”和“致良知”的提出。' }
+    ],
+    sources: [
+      { type: '原典线索', text: '《传习录》中王阳明关于心、理、意、知、物的讨论。', note: '需核对具体卷次、条目与上下文，本版不提供页码。', status: 'todo' },
+      { type: '思想史线索', text: '陆九渊亦言“心即理”，可与王阳明之说对读。', note: '具体出处需查陆九渊文集核对。', status: 'todo' }
+    ],
+    cases: [
+      { title: '“我就是直性子”', body: '一个人把脱口而出的伤人话解释为“真诚”。若按心即理，真诚不是不加反省地表达情绪，而是让表达符合内心本然的判断。冲动与良知需要分辨。' },
+      { title: '“道理我都懂，但做不到”', body: '如果理在心外，“懂”只是记住了条文；如果理在心，问题就变成：我是否真的在心中认取了这条理？这为“知行合一”埋下伏笔。' }
+    ],
+    questions: ['这里的“心”具体指什么？', '为什么不能把“心即理”理解为“我觉得怎样就怎样”？', '心与外在事物、伦理规范是什么关系？'],
+    practice: '选一个你坚信的判断，写出理由、证据和可能的反例，区分个人偏好与经过反思的道德判断。',
+    related: [
+      { name: '知行合一', relation: '展开', note: '若理在心，知与行就不再是两截。' },
+      { name: '致良知', relation: '实践方向', note: '心之本体即良知，致良知是心即理的落实。' }
+    ],
+    otherViews: [
+      { who: '朱熹（理学）', view: '理在事先、理一分殊，心是气之灵，需通过格物穷理来认识天理。与“心即理”构成对照。' },
+      { who: '陆九渊', view: '亦主张“心即理”，与王阳明同属心学一脉，但具体论证与侧重有差异。' },
+      { who: '西方参照', view: '笛卡尔“我思故我在”同样把目光转向主体，但问题意识与结论不同，只能作有限比较。' }
+    ],
+    apply: {
+      scenario: '你认定某个判断“绝对正确”，但说不清理由。',
+      steps: ['写下这个判断', '列出支持它的理由', '找一个反例', '判断：这是经过反思的理，还是一时偏好？']
+    }
+  },
+  '知行合一': {
+    tag: '核心命题',
+    brief: '真正的知与行动之间的内在联系。',
+    keywords: ['知行', '行动', '实践', '知道', '做不到', '合一', '知', '行', '意图', '鸿沟'],
+    explanation: [
+      { h: '命题说了什么', p: '“知行合一”不只是“知道了就要去做”的行动口号。它更强调：真正的知本身就包含行的倾向，知与行不是先后两截，而是同一件事的两个方面。' },
+      { h: '“知而不行，只是未知”', p: '阳明常被概括为“知而不行，只是未知”。意思是：如果一个人真知某事应当做，却始终不做，那么他所谓的“知”很可能只是听说、记住，并未真正认取。' },
+      { h: '常见误解', p: '把“知行合一”理解为“想到就做”或“行动重于思考”，都是简化。它同时反对“只空想不做”和“只盲动不思”。' }
+    ],
+    sources: [
+      { type: '原典线索', text: '《传习录》中关于知行关系的讨论。', note: '需核对具体条目与上下文。', status: 'todo' },
+      { type: '思想史线索', text: '朱熹“知先行后”说，可作为对照。', note: '需核对朱熹相关论述出处。', status: 'todo' }
+    ],
+    cases: [
+      { title: '办了健身卡却不去', body: '“我知道运动有益”是知识层面的知；但真正认取这一点的人，行为会随之改变。知行合一提示我们：做不到，可能说明“知”还停在表面。' },
+      { title: '开会时不敢发言', body: '一个人心里知道该指出问题，却因为顾虑沉默。这时可以问：我缺的是“知道”，还是缺少把知落实为行动的勇气与条件？' }
+    ],
+    questions: ['这里的“知”是知识、判断，还是道德良知？', '知与行是先后两个步骤，还是内在相连？', '怎样区分真正理解与只是听过、记住？'],
+    practice: '找一件“我知道应该做却一直没做”的小事，写下真实阻力，并确定今天能完成的最小行动。',
+    related: [
+      { name: '心即理', relation: '前提', note: '理在心，故知与行不必外求连接。' },
+      { name: '致良知', relation: '动力', note: '良知是知行的共同根源。' },
+      { name: '事上磨炼', relation: '落实', note: '知行合一要在具体事务中检验。' }
+    ],
+    otherViews: [
+      { who: '朱熹', view: '主张知先行后，知与行相互依赖但次序有别，知是行的基础。' },
+      { who: '亚里士多德', view: '区分理论知识与实践智慧（phronesis），后者需要在具体情境中养成。' },
+      { who: '现代心理学', view: '“意图—行动鸿沟”研究关注：人为何知道该做却做不到，涉及习惯、环境与即时反馈。' }
+    ],
+    apply: {
+      scenario: '有一件事你“知道应该做”却一直没做。',
+      steps: ['写下这件事', '写出你迟迟不做的真实原因（不是借口）', '把任务缩到 5 分钟内可完成的最小一步', '今天完成这一步并记录感受']
+    }
+  },
+  '致良知': {
+    tag: '实践方向',
+    brief: '体认良知，并在具体事务中落实。',
+    keywords: ['良知', '致', '道德', '良心', '情绪', '私欲', '体认', '致良知', '孟子', '动机'],
+    explanation: [
+      { h: '命题说了什么', p: '“致良知”有两个方向：一是体认本心自有的道德觉知（良知），二是把这种觉知扩充、落实到具体情境（致）。良知不是外加的规则，但也不能等同于一时冲动。' },
+      { h: '良知与情绪', p: '良知常被情绪、私欲遮蔽。区分的方法是：情绪来得快、带强烈好恶；良知判断往往在冷静反观后仍然站得住，并且能给出理由。' },
+      { h: '为什么必须“致”', p: '良知若只停留在心里，不落到事情上，就容易被私意替代。因此“致”强调在具体事务中扩充、检验和落实。' }
+    ],
+    sources: [
+      { type: '原典线索', text: '《孟子·尽心上》言“人之所不学而能者，其良能也；所不虑而知者，其良知也”。', note: '“良知”一词的早期出处，可核对原文。', status: 'todo' },
+      { type: '原典线索', text: '《传习录》及王阳明晚年关于“致良知”的论述。', note: '需核对具体条目。', status: 'todo' }
+    ],
+    cases: [
+      { title: '要不要说真话', body: '同事的方案有明显问题，说出来可能得罪人。良知可能同时给出两个声音：诚实与体谅。致良知不是选一个压倒另一个，而是在具体情境中寻找既诚实又不伤人的表达方式。' },
+      { title: '“我这是为你好”', body: '以关心为名的干涉，常把私意包装成良知。检验方法：如果对方不接受，我是否仍能平静？我的动机里有没有控制欲？' }
+    ],
+    questions: ['良知与外在规则是什么关系？', '如何区分良知判断与情绪、私欲？', '为什么良知必须落实到具体事务？'],
+    practice: '回顾一次艰难选择，分别记录利益、情绪、规则和内心判断，再分析冲突与理由。',
+    related: [
+      { name: '心即理', relation: '根据', note: '良知即心之本体。' },
+      { name: '知行合一', relation: '落实', note: '致良知必然表现为知行合一。' },
+      { name: '事上磨炼', relation: '方法', note: '良知要在事上磨。' }
+    ],
+    otherViews: [
+      { who: '孟子', view: '提出“良知”“良能”，认为道德能力是人本有的。' },
+      { who: '朱熹', view: '主张通过格物穷理来认识天理，路径偏重向外学习。' },
+      { who: '康德', view: '道德律令来自理性自身，与“良知”有可比较之处，但论证方式不同。' },
+      { who: '当代道德心理学', view: '直觉与推理在道德判断中各有作用，可用于反思“良知”的心理机制。' }
+    ],
+    apply: {
+      scenario: '一次艰难选择，利益、情绪、规则和内心判断互相冲突。',
+      steps: ['写下各方声音', '问：如果没有人知道，我会怎么选？', '问：这个选择能否给出理由？', '做出选择并记录事后感受']
+    }
+  },
+  '事上磨炼': {
+    tag: '实践方法',
+    brief: '在真实的人际关系和事务中修养与检验。',
+    keywords: ['事上', '磨炼', '实践', '工作', '修养', '事务', '困难', '冲突', '日常', '琐事'],
+    explanation: [
+      { h: '命题说了什么', p: '“事上磨炼”强调修养不能只在静坐、读书或口头讨论中完成，而要在具体事务、人际关系和困难中检验。事情是磨刀石，不是修养的干扰。' },
+      { h: '为什么不能只静坐', p: '静中容易觉得自己心平气和，一遇事就原形毕露。事上磨炼要求人在真实压力下观察自己的动机、情绪和判断，并作出调整。' },
+      { h: '磨什么', p: '磨的是自己的心：好名、好胜、急躁、逃避、控制欲等。不是把事做成就算，而是看自己在做事过程中是否更清明。' }
+    ],
+    sources: [
+      { type: '原典线索', text: '《传习录》中关于“事上磨炼”“在事上用功”的讨论。', note: '需核对具体条目与上下文。', status: 'todo' },
+      { type: '思想史线索', text: '禅宗“平常心是道”、担水砍柴的修行观，可作比较。', note: '需核对具体出处。', status: 'todo' }
+    ],
+    cases: [
+      { title: '被批评后的第一反应', body: '被当众指出错误，第一反应可能是辩解或羞恼。事上磨炼不是压抑情绪，而是在情绪升起时观察它，再决定如何回应。' },
+      { title: '重复的琐事', body: '每天通勤、回邮件、做家务，看似与修养无关。若把每一件琐事当作观察自己的机会，事上磨炼就有了落脚点。' }
+    ],
+    questions: ['为什么修养需要放在具体事情中？', '遇到冲突时，怎样观察自己的情绪和动机？', '反思如何转化为下一次行动？'],
+    practice: '选择本周一个真实场景，记录发生了什么、自己如何反应、下次准备做出哪一个具体调整。',
+    related: [
+      { name: '知行合一', relation: '检验', note: '知是否真，要在事上见。' },
+      { name: '致良知', relation: '落实', note: '良知在具体事务中扩充。' }
+    ],
+    otherViews: [
+      { who: '禅宗', view: '强调修行不离日常，“平常心是道”，与事上磨炼有可比较之处。' },
+      { who: '亚里士多德', view: '德性通过习惯和实践养成，与“在事上磨”有相通的问题意识。' },
+      { who: '杜威', view: '“做中学”，强调经验与反思的循环，可作现代参照。' }
+    ],
+    apply: {
+      scenario: '本周一个让你不舒服的真实场景。',
+      steps: ['记录发生了什么', '记录自己的第一反应', '问：我真正在意的是什么？', '下次准备做出哪一个具体调整']
+    }
+  }
+};
+
+var DAILY = [
+  '我真正明白的事情，是否已经改变了我的行动？',
+  '如果“知道”却没有做，我知道的究竟是什么？',
+  '今天让我不舒服的那件事，触动了我的哪一种执念？',
+  '我说“我就是这样的人”时，是在描述自己，还是在为自己开脱？',
+  '当情绪和道理冲突时，我凭什么判断哪一边更接近良知？',
+  '我在意的是把事情做对，还是在意别人看见我做对了？',
+  '今天有没有一件事，我可以在没有人知道的情况下仍然认真做完？',
+  '我最近回避的那个问题，真正让我害怕的是什么？'
+];
+
+var DEFAULT_COURSES = [
+  { id: 'c-cn', title: '阳明心学相关讲授', category: 'cn', topic: '心即理 · 知行合一 · 致良知 · 事上磨炼', lecturer: '', platform: '', concept: '', verified: false, note: '主题索引占位，待补充准确课程名、讲次、平台与链接。', episodes: [] },
+  { id: 'c-dao', title: '《道德经》与道家思想', category: 'dao', topic: '道 · 自然 · 无为 · 反者道之动', lecturer: '', platform: '', concept: '', verified: false, note: '主题索引占位。', episodes: [] },
+  { id: 'c-chan', title: '《六祖坛经》与禅宗', category: 'chan', topic: '自性 · 明心见性 · 禅宗思想', lecturer: '', platform: '', concept: '', verified: false, note: '主题索引占位。', episodes: [] },
+  { id: 'c-west', title: '西方哲学思想', category: 'west', topic: '古希腊哲学 · 近代哲学 · 现代思想', lecturer: '', platform: '', concept: '', verified: false, note: '主题索引占位。', episodes: [] }
+];
+
+var CAT_NAMES = { cn: '中国哲学', dao: '道家', chan: '佛学', west: '西方哲学' };
+
+var WELCOME = '你好！你可以问：\n• 知行合一如何理解？\n• 良知和一时情绪有什么区别？\n• 事上磨炼如何用于工作？\n\n回答按三层组织：王德峰思想线索 / 其他哲学观点 / 现实应用。\n当前是本地演示逻辑，未连接真实大模型。';
+
+/* ---------- 状态 ---------- */
+
+var editingNoteId = null;
+var noteFilterValue = 'all';
+
+/* ---------- 迁移 ---------- */
+
+function migrate(){
+  if(store.get('zx06_notes', null) !== null) return;
+  var old05 = store.get('zx05_notes', null);
+  if(old05 && Array.isArray(old05)){
+    store.set('zx06_notes', old05);
+  }
+  var r05 = store.get('zx05_read', null);
+  if(r05) store.set('zx06_read', r05);
+  var c05 = store.get('zx05_courses', null);
+  if(c05) store.set('zx06_courses', c05);
+  var l05 = store.get('zx05_log', null);
+  if(l05) store.set('zx06_log', l05);
+}
+
+/* ---------- 学习记录 ---------- */
+
+function addLog(type, concept, detail){
+  var log = store.get('zx06_log', []);
+  log.unshift({ time: new Date().toISOString(), type: type, concept: concept || '', detail: detail || '' });
+  if(log.length > 100) log.length = 100;
+  store.set('zx06_log', log);
+  renderLog();
+  renderStats();
+}
+
+function renderLog(){
+  var wrap = $('#logList');
+  if(!wrap) return;
+  var log = store.get('zx06_log', []);
+  if(!log.length){
+    wrap.innerHTML = '<p class="muted">还没有学习记录。打开一个概念或保存一条笔记后会出现在这里。</p>';
+    return;
+  }
+  var typeNames = { open: '浏览概念', note: '保存笔记', edit: '更新笔记', course: '课程操作' };
+  wrap.innerHTML = log.slice(0, 12).map(function(it){
+    return '<div class="log-item"><b>' + esc(typeNames[it.type] || it.type) + '</b>' +
+      (it.concept ? ' · ' + esc(it.concept) : '') +
+      (it.detail ? ' · ' + esc(it.detail) : '') +
+      '<span style="float:right">' + esc(fmtTime(it.time)) + '</span></div>';
+  }).join('');
+}
+
+/* ---------- 已读与统计 ---------- */
+
+function markRead(name){
+  var read = new Set(store.get('zx06_read', []));
+  if(read.has(name)) return;
+  read.add(name);
+  store.set('zx06_read', Array.from(read));
+  refreshReadState();
+}
+
+function refreshReadState(){
+  var read = new Set(store.get('zx06_read', []));
+  $$('[data-concept-card]').forEach(function(el){
+    el.classList.toggle('read', read.has(el.dataset.conceptCard));
+  });
+  var n = ORDER.filter(function(x){ return read.has(x); }).length;
+  var text = $('#progressText');
+  var bar = $('#progressBar');
+  if(text) text.textContent = n + ' / ' + ORDER.length;
+  if(bar) bar.style.width = (n / ORDER.length * 100) + '%';
+  var statRead = $('#statRead');
+  if(statRead) statRead.textContent = n;
+}
+
+function renderStats(){
+  var notes = store.get('zx06_notes', []);
+  var log = store.get('zx06_log', []);
+  var read = store.get('zx06_read', []);
+  var statNotes = $('#statNotes');
+  var statLog = $('#statLog');
+  if(statNotes) statNotes.textContent = notes.length;
+  if(statLog) statLog.textContent = log.length;
+  var statRead = $('#statRead');
+  if(statRead) statRead.textContent = read.length;
+}
+
+/* ---------- 首页路径 ---------- */
+
+function renderHomePath(){
+  var wrap = $('#homePath');
+  if(!wrap) return;
+  var nums = ['01','02','03','04'];
+  wrap.innerHTML = ORDER.map(function(name, i){
+    var c = CONCEPTS[name];
+    return '<div class="card concept" data-concept-card="' + name + '">' +
+      '<div class="concept-head"><h3>' + nums[i] + '　' + name + '<span class="tick" aria-hidden="true">✓</span></h3>' +
+      '<span class="arrow" aria-hidden="true">›</span></div>' +
+      '<p>' + c.brief + '</p><span class="tag">' + c.tag + '</span></div>';
+  }).join('');
+}
+
+/* ---------- 知识库 ---------- */
+
+function renderConceptList(){
+  var wrap = $('#conceptList');
+  if(!wrap) return;
+  wrap.innerHTML = ORDER.map(function(name){
+    var c = CONCEPTS[name];
+    var hay = (name + ' ' + c.keywords.join(' ') + ' ' + c.brief).toLowerCase();
+    return '<div class="card concept" data-concept-card="' + name + '" data-key="' + esc(hay) + '">' +
+      '<div class="concept-head"><h3>' + name + '<span class="tick" aria-hidden="true">✓</span></h3>' +
+      '<span class="arrow" aria-hidden="true">›</span></div>' +
+      '<p>' + c.brief + '</p></div>';
+  }).join('');
+}
+
+function renderConceptDetail(name){
+  var c = CONCEPTS[name];
+  if(!c) return;
+  var d = $('#conceptDetail');
+  if(!d) return;
+
+  var expl = c.explanation.map(function(e){
+    return '<h4>' + esc(e.h) + '</h4><p>' + esc(e.p) + '</p>';
+  }).join('');
+
+  var sources = c.sources.map(function(s){
+    var badge = s.status === 'ok' ? '<span class="status ok">已核对</span>' : '<span class="status todo">待核对</span>';
+    return '<div class="source-item">' +
+      '<div class="src-type">' + esc(s.type) + badge + '</div>' +
+      '<p>' + esc(s.text) + '</p>' +
+      (s.note ? '<div class="src-note">' + esc(s.note) + '</div>' : '') +
+    '</div>';
+  }).join('');
+
+  var cases = c.cases.map(function(cs){
+    return '<div class="case-card">' +
+      '<h5>' + esc(cs.title) + '</h5>' +
+      '<p>' + esc(cs.body) + '</p>' +
+      '<div class="src-note">教学案例，非原典记载</div>' +
+    '</div>';
+  }).join('');
+
+  var related = c.related.map(function(r){
+    return '<button data-related="' + r.name + '">' +
+      '<b>' + r.name + ' · ' + esc(r.relation) + '</b>' +
+      '<span>' + esc(r.note) + '</span>' +
+    '</button>';
+  }).join('');
+
+  d.innerHTML =
+    '<div class="detail-head"><h3>' + name + '</h3>' +
+      '<button class="linkbtn" data-note="' + name + '">围绕它写笔记 ›</button></div>' +
+    expl +
+    '<h4>原典与资料线索</h4>' + sources +
+    '<h4>生活案例</h4>' + cases +
+    '<h4>继续思考</h4><ul>' + c.questions.map(function(q){ return '<li>' + esc(q) + '</li>'; }).join('') + '</ul>' +
+    '<h4>生活练习</h4><p>' + esc(c.practice) + '</p>' +
+    '<h4>相关概念</h4><div class="relation">' + related + '</div>';
+
+  d.classList.add('show');
+  markRead(name);
+  addLog('open', name);
+  go('knowledge', false);
+  requestAnimationFrame(function(){
+    setTimeout(function(){ d.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 40);
+  });
+}
+
+function applyConceptFilter(){
+  var input = $('#conceptSearch');
+  var q = (input ? input.value : '').trim().toLowerCase();
+  var shown = 0;
+  $$('#conceptList .card').forEach(function(card){
+    var hay = ((card.dataset.key || '') + ' ' + card.innerText).toLowerCase();
+    var show = !q || hay.indexOf(q) !== -1;
+    card.style.display = show ? '' : 'none';
+    if(show) shown++;
+  });
+  var empty = $('#conceptEmpty');
+  if(empty) empty.style.display = shown ? 'none' : 'block';
+}
+
+/* ---------- 课程管理 ---------- */
+
+function getCourses(){
+  var c = store.get('zx06_courses', null);
+  if(!c){
+    c = JSON.parse(JSON.stringify(DEFAULT_COURSES));
+    store.set('zx06_courses', c);
+  }
+  return c;
+}
+
+function saveCourses(list){ store.set('zx06_courses', list); }
+
+function renderCourses(){
+  var wrap = $('#courseList');
+  if(!wrap) return;
+  var courses = getCourses();
+  wrap.innerHTML = courses.map(function(c){
+    var status = c.verified ? '<span class="status ok">已核实</span>' : '<span class="status todo">待核实</span>';
+    var eps = (c.episodes || []);
+    var epHtml = eps.length ? eps.map(function(ep){
+      var epStatus = ep.verified ? '<span class="status ok">已核实</span>' : '<span class="status todo">待核实</span>';
+      return '<div class="episode">' +
+        '<h5>' + esc(ep.title) + epStatus + '</h5>' +
+        (ep.url ? '<div class="ep-url">' + esc(ep.url) + '</div>' : '') +
+        (ep.note ? '<div class="ep-note">' + esc(ep.note) + '</div>' : '') +
+        '<div class="ep-row">' +
+          '<button class="linkbtn" data-ep-verify="' + ep.id + '">' + (ep.verified ? '取消核实' : '标记已核实') + '</button>' +
+          '<button class="linkbtn danger" data-ep-del="' + ep.id + '">删除讲次</button>' +
+        '</div>' +
+      '</div>';
+    }).join('') : '<p class="muted" style="margin:8px 0">还没有讲次。添加讲次时请填写标题、链接和出处说明。</p>';
+
+    var cat = CAT_NAMES[c.category] || '其他';
+    var meta = [];
+    if(c.lecturer) meta.push('讲师：' + esc(c.lecturer));
+    if(c.platform) meta.push('平台：' + esc(c.platform));
+    meta.push(cat);
+    if(c.concept) meta.push('关联：' + esc(c.concept));
+
+    return '<div class="card course-card' + (c.open ? ' open' : '') + '" data-course-card="' + c.id + '" data-cat="' + esc(c.category || '') + '">' +
+      '<div class="course-head" data-course-toggle="' + c.id + '">' +
+        '<div class="cover' + (c.category === 'west' || c.category === 'dao' ? ' alt' : '') + '">' + esc(String(c.title || '课').slice(0, 1)) + '</div>' +
+        '<div class="course-info">' +
+          '<h3>' + esc(c.title) + '</h3>' +
+          '<p>' + esc(c.topic || '') + '</p>' +
+          '<div class="course-meta">' + status + '<span>' + eps.length + ' 讲</span>' +
+            meta.map(function(m){ return '<span>' + m + '</span>'; }).join('') +
+          '</div>' +
+        '</div>' +
+        '<span class="arrow" aria-hidden="true">›</span>' +
+      '</div>' +
+      '<div class="course-body">' +
+        (c.note ? '<div class="course-note">' + esc(c.note) + '</div>' : '') +
+        epHtml +
+        '<form class="form-card" data-ep-form="' + c.id + '">' +
+          '<div class="form-row"><label>讲次标题</label><input name="title" required placeholder="例如：第 3 讲 知行合一"></div>' +
+          '<div class="form-row"><label>视频链接 / 出处</label><input name="url" placeholder="https://... 或来源说明"></div>' +
+          '<div class="form-row"><label>备注</label><input name="note" placeholder="发布时间、时间戳、授权状态……"></div>' +
+          '<div class="row">' +
+            '<button type="submit" class="btn">添加讲次</button>' +
+            '<label style="font-size:11px;color:var(--muted);display:flex;align-items:center;gap:5px;min-height:44px">' +
+              '<input type="checkbox" name="verified" style="width:auto;min-height:0"> 我核对过链接' +
+            '</label>' +
+          '</div>' +
+        '</form>' +
+        '<div class="row" style="margin-top:6px">' +
+          '<button class="ghost" data-course-verify="' + c.id + '">' + (c.verified ? '取消核实' : '标记课程已核实') + '</button>' +
+          '<button class="ghost danger" data-course-del="' + c.id + '">删除课程</button>' +
+        '</div>' +
+      '</div>' +
+    '</div>';
+  }).join('');
+  applyCourseFilter();
+}
+
+function applyCourseFilter(){
+  var input = $('#courseSearch');
+  var q = (input ? input.value : '').trim().toLowerCase();
+  var active = $('#courseChips .chip.active');
+  var cat = active ? active.dataset.cat : 'all';
+  var shown = 0;
+  $$('#courseList .course-card').forEach(function(card){
+    var hay = card.innerText.toLowerCase();
+    var show = (!q || hay.indexOf(q) !== -1) && (cat === 'all' || card.dataset.cat === cat);
+    card.style.display = show ? '' : 'none';
+    if(show) shown++;
+  });
+  var empty = $('#courseEmpty');
+  if(empty) empty.style.display = shown ? 'none' : 'block';
+}
+
+function getVerifiedCoursesFor(conceptName){
+  var courses = getCourses();
+  var out = [];
+  courses.forEach(function(c){
+    if(!c.verified) return;
+    if(c.concept && c.concept !== conceptName) return;
+    var eps = (c.episodes || []).filter(function(ep){ return ep.verified; });
+    if(!eps.length) return;
+    out.push({ course: c, episodes: eps });
+  });
+  return out;
+}
+
+/* ---------- 笔记 ---------- */
+
+function renderNotes(){
+  var all = store.get('zx06_notes', []);
+  var list = all.filter(function(n){
+    if(noteFilterValue === 'all') return true;
+    if(noteFilterValue === '__none__') return !n.concept;
+    return n.concept === noteFilterValue;
+  });
+  var count = $('#noteCount');
+  if(count) count.textContent = list.length + ' 条';
+  var wrap = $('#savedNotes');
+  if(!wrap) return;
+  if(!list.length){
+    wrap.innerHTML = '<p class="muted">还没有笔记。</p>';
+    renderStats();
+    return;
+  }
+  wrap.innerHTML = list.map(function(n){
+    var body = esc(n.text).replace(/\n/g, '<br>');
+    var tag = n.concept ? '<span class="tag">' + esc(n.concept) + '</span>' : '';
+    return '<div class="card">' + tag +
+      '<p style="margin-top:' + (n.concept ? '8px' : '0') + '">' + body + '</p>' +
+      '<div class="row" style="justify-content:space-between;margin-top:7px">' +
+        '<span class="muted">' + esc(n.date) + '</span>' +
+        '<span>' +
+          '<button class="linkbtn" data-note-edit="' + n.id + '">编辑</button>' +
+          '<button class="linkbtn" data-note-del="' + n.id + '">删除</button>' +
+        '</span>' +
+      '</div>' +
+    '</div>';
+  }).join('');
+  renderStats();
+}
+
+function extractConceptFromText(text){
+  var m = text.match(/^【(.+?)】/);
+  if(m && CONCEPTS[m[1]]) return m[1];
+  return null;
+}
+
+function saveNote(){
+  var el = $('#noteInput');
+  if(!el) return;
+  var text = el.value.trim();
+  if(!text){ el.focus(); return; }
+  var concept = extractConceptFromText(text);
+  var list = store.get('zx06_notes', []);
+  var now = new Date().toLocaleString('zh-CN');
+
+  if(editingNoteId){
+    var idx = -1;
+    for(var i = 0; i < list.length; i++){ if(list[i].id === editingNoteId){ idx = i; break; } }
+    if(idx !== -1){
+      list[idx].text = text;
+      list[idx].concept = concept;
+      list[idx].date = now;
+      store.set('zx06_notes', list);
+      toast('笔记已更新');
+      addLog('edit', concept || '', text.slice(0, 24));
+    }
+    editingNoteId = null;
+    setEditUI(false);
+  }else{
+    list.unshift({ id: uid(), text: text, date: now, concept: concept });
+    store.set('zx06_notes', list);
+    toast('笔记已保存');
+    addLog('note', concept || '', text.slice(0, 24));
+  }
+  el.value = '';
+  renderNotes();
+}
+
+function setEditUI(on){
+  var title = $('#noteFormTitle');
+  var hint = $('#noteEditing');
+  var cancel = $('#cancelEditBtn');
+  var saveBtn = $('#saveNoteBtn');
+  if(title) title.textContent = on ? '编辑笔记' : '写笔记';
+  if(hint) hint.textContent = on ? '正在编辑已有笔记' : '';
+  if(cancel) cancel.style.display = on ? '' : 'none';
+  if(saveBtn) saveBtn.textContent = on ? '更新笔记' : '保存笔记';
+}
+
+/* ---------- AI 助手 ---------- */
+
+function renderChat(){
+  var box = $('#chat');
+  if(!box) return;
+  var history = store.get('zx06_chat', []);
+  if(!history.length){
+    box.innerHTML = '';
+    addBubble(WELCOME, 'bot', false);
+    return;
+  }
+  box.innerHTML = history.map(function(m){
+    return '<div class="bubble ' + m.role + '">' + esc(m.text) + '</div>';
+  }).join('');
+  box.scrollTop = box.scrollHeight;
+}
+
+function pushChat(role, text, persist){
+  var box = $('#chat');
+  if(!box) return;
+  var el = document.createElement('div');
+  el.className = 'bubble ' + role;
+  el.textContent = text;
+  box.appendChild(el);
+  box.scrollTop = box.scrollHeight;
+  if(persist !== false){
+    var history = store.get('zx06_chat', []);
+    history.push({ role: role, text: text });
+    if(history.length > 40) history = history.slice(-40);
+    store.set('zx06_chat', history);
+  }
+}
+
+function addBubble(text, role, persist){ pushChat(role, text, persist); }
+
+function matchConcept(q){
+  var t = q.toLowerCase();
+  var best = null, bestScore = 0;
+  ORDER.forEach(function(name){
+    var c = CONCEPTS[name];
+    var score = 0;
+    if(t.indexOf(name.toLowerCase()) !== -1) score += 10;
+    c.keywords.forEach(function(k){ if(t.indexOf(k.toLowerCase()) !== -1) score += 2; });
+    if(score > bestScore){ bestScore = score; best = name; }
+  });
+  return bestScore > 0 ? best : null;
+}
+
+function threeLayerAnswer(name){
+  var c = CONCEPTS[name];
+  var lines = [];
+
+  lines.push('【一、王德峰思想线索】');
+  var verified = getVerifiedCoursesFor(name);
+  if(verified.length){
+    verified.forEach(function(v){
+      lines.push('· 课程：' + v.course.title + (v.course.lecturer ? '（' + v.course.lecturer + '）' : '') + (v.course.platform ? ' · ' + v.course.platform : ''));
+      v.episodes.forEach(function(ep){
+        lines.push('  - ' + ep.title + (ep.url ? '\n    ' + ep.url : ''));
+        if(ep.note) lines.push('    ' + ep.note);
+      });
+    });
+    lines.push('（以上来自你在「课程」页添加并标记为已核实的来源。）');
+  }else{
+    lines.push('当前知识库中还没有可核实的王德峰相关课程来源（需含课程名、讲次、链接/时间戳）。');
+    lines.push('本层不做推测性表述。你可以在「课程」页添加核实过的课程来源，添加后这里会自动引用。');
+  }
+
+  lines.push('');
+  lines.push('【二、其他哲学观点（概括性整理，供理解参照）】');
+  c.otherViews.forEach(function(v){ lines.push('· ' + v.who + '：' + v.view); });
+  lines.push('（以上为概括性整理，非原文引述；正式版会补充可核对出处。）');
+
+  lines.push('');
+  lines.push('【三、现实应用】');
+  lines.push('场景：' + c.apply.scenario);
+  lines.push('可以这样试：');
+  c.apply.steps.forEach(function(s, i){ lines.push((i + 1) + '. ' + s); });
+
+  return lines.join('\n');
+}
+
+function composeAnswer(q){
+  var name = matchConcept(q);
+  if(!name){
+    return [
+      '没有在本地知识库中匹配到明确概念。',
+      '',
+      '可以试着问：',
+      '· 知行合一如何理解？',
+      '· 良知和一时情绪有什么区别？',
+      '· 事上磨炼如何用于工作？',
+      '',
+      '当前版本是本地演示逻辑，未连接真实大模型。'
+    ].join('\n');
+  }
+  return threeLayerAnswer(name);
+}
+
+function ask(preset){
+  var input = $('#question');
+  var q = (typeof preset === 'string' ? preset : (input ? input.value : '')).trim();
+  if(!q) return;
+  pushChat('user', q);
+  if(typeof preset !== 'string' && input) input.value = '';
+
+  var box = $('#chat');
+  if(!box) return;
+  var typing = document.createElement('div');
+  typing.className = 'bubble bot typing';
+  typing.textContent = '正在检索本地知识库…';
+  box.appendChild(typing);
+  box.scrollTop = box.scrollHeight;
+
+  setTimeout(function(){
+    typing.remove();
+    pushChat('bot', composeAnswer(q));
+  }, 320);
+}
+
+/* ---------- 每日思考 ---------- */
+
+function renderDaily(){
+  var now = new Date();
+  var t = $('#today');
+  if(t) t.textContent = now.toLocaleDateString('zh-CN', { month: 'long', day: 'numeric' });
+  var dkey = now.getFullYear() + '-' + (now.getMonth() + 1) + '-' + now.getDate();
+  var h = 0;
+  for(var i = 0; i < dkey.length; i++) h = (h * 31 + dkey.charCodeAt(i)) >>> 0;
+  var el = $('#dailyText');
+  if(el) el.textContent = DAILY[h % DAILY.length];
+}
+
+/* ---------- 导出 ---------- */
+
+function exportAll(){
+  var payload = {
+    app: '知行哲学',
+    version: '0.6',
+    exportedAt: new Date().toISOString(),
+    read: store.get('zx06_read', []),
+    notes: store.get('zx06_notes', []),
+    log: store.get('zx06_log', []),
+    courses: store.get('zx06_courses', [])
+  };
+  var blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a');
+  a.href = url;
+  a.download = 'zhixing-v06-' + new Date().toISOString().slice(0, 10) + '.json';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(function(){ URL.revokeObjectURL(url); }, 1500);
+  toast('已导出全部数据');
+}
+
+function clearAll(){
+  if(!window.confirm('将清空笔记、学习记录、已读状态和课程来源（初始课程会恢复）。确定吗？')) return;
+  ['zx06_notes','zx06_log','zx06_read','zx06_chat','zx06_courses','zx05_notes','zx05_log','zx05_read','zx05_chat','zx05_courses','zx04_notes','zx04_read','zxnotes03'].forEach(function(k){
+    try{ localStorage.removeItem(k); }catch(e){}
+  });
+  editingNoteId = null;
+  setEditUI(false);
+  renderNotes();
+  renderCourses();
+  renderLog();
+  refreshReadState();
+  renderStats();
+  renderChat();
+  toast('已清空');
+}
+
+/* ---------- 事件 ---------- */
+
+function bindEvents(){
+  document.addEventListener('click', function(e){
+    var el = e.target.closest('[data-go]');
+    if(el) go(el.dataset.go);
+  });
+
+  $$('nav button').forEach(function(b){
+    b.addEventListener('click', function(){ go(b.dataset.id); });
+  });
+
+  var homePath = $('#homePath');
+  if(homePath){
+    homePath.addEventListener('click', function(e){
+      var card = e.target.closest('[data-concept-card]');
+      if(card) renderConceptDetail(card.dataset.conceptCard);
+    });
+  }
+
+  var knowledge = $('#knowledge');
+  if(knowledge){
+    knowledge.addEventListener('click', function(e){
+      var rel = e.target.closest('[data-related]');
+      if(rel){ renderConceptDetail(rel.dataset.related); return; }
+
+      var note = e.target.closest('[data-note]');
+      if(note){
+        var name = note.dataset.note;
+        go('notes');
+        var ta = $('#noteInput');
+        if(ta){
+          ta.value = '【' + name + '】\n';
+          ta.focus();
+          ta.setSelectionRange(ta.value.length, ta.value.length);
+        }
+        return;
+      }
+
+      var card = e.target.closest('[data-concept-card]');
+      if(card) renderConceptDetail(card.dataset.conceptCard);
+    });
+  }
+
+  var conceptSearch = $('#conceptSearch');
+  if(conceptSearch) conceptSearch.addEventListener('input', applyConceptFilter);
+
+  var courseSearch = $('#courseSearch');
+  if(courseSearch) courseSearch.addEventListener('input', applyCourseFilter);
+
+  var courseChips = $('#courseChips');
+  if(courseChips){
+    courseChips.addEventListener('click', function(e){
+      var chip = e.target.closest('.chip');
+      if(!chip) return;
+      $$('#courseChips .chip').forEach(function(c){ c.classList.toggle('active', c === chip); });
+      applyCourseFilter();
+    });
+  }
+
+  var addCourseBtn = $('#addCourseBtn');
+  if(addCourseBtn){
+    addCourseBtn.addEventListener('click', function(){
+      var form = $('#addCourseForm');
+      if(form) form.style.display = form.style.display === 'none' ? '' : 'none';
+    });
+  }
+  var cancelAddCourse = $('#cancelAddCourse');
+  if(cancelAddCourse){
+    cancelAddCourse.addEventListener('click', function(){
+      var form = $('#addCourseForm');
+      if(form){ form.style.display = 'none'; form.reset(); }
+    });
+  }
+  var addCourseForm = $('#addCourseForm');
+  if(addCourseForm){
+    addCourseForm.addEventListener('submit', function(e){
+      e.preventDefault();
+      var fd = new FormData(addCourseForm);
+      var title = (fd.get('title') || '').toString().trim();
+      if(!title){ toast('请填写课程标题'); return; }
+      var courses = getCourses();
+      courses.unshift({
+        id: uid(),
+        title: title,
+        category: (fd.get('category') || 'cn').toString(),
+        topic: (fd.get('topic') || '').toString().trim(),
+        lecturer: (fd.get('lecturer') || '').toString().trim(),
+        platform: (fd.get('platform') || '').toString().trim(),
+        concept: (fd.get('concept') || '').toString(),
+        verified: false,
+        note: (fd.get('note') || '').toString().trim(),
+        episodes: []
+      });
+      saveCourses(courses);
+      addCourseForm.reset();
+      addCourseForm.style.display = 'none';
+      renderCourses();
+      addLog('course', '', '添加课程：' + title);
+      toast('课程已添加');
+    });
+  }
+
+  var toggleVerifyHelp = $('#toggleVerifyHelp');
+  if(toggleVerifyHelp){
+    toggleVerifyHelp.addEventListener('click', function(){
+      var el = $('#verifyHelp');
+      if(el) el.style.display = el.style.display === 'none' ? '' : 'none';
+    });
+  }
+
+  var courseList = $('#courseList');
+  if(courseList){
+    courseList.addEventListener('click', function(e){
+      var tog = e.target.closest('[data-course-toggle]');
+      if(tog){
+        var id = tog.dataset.courseToggle;
+        var courses = getCourses();
+        var c = courses.filter(function(x){ return x.id === id; })[0];
+        if(c){ c.open = !c.open; saveCourses(courses); renderCourses(); }
+        return;
+      }
+
+      var verify = e.target.closest('[data-course-verify]');
+      if(verify){
+        var vid = verify.dataset.courseVerify;
+        var list = getCourses();
+        var cc = list.filter(function(x){ return x.id === vid; })[0];
+        if(cc){
+          cc.verified = !cc.verified;
+          saveCourses(list);
+          renderCourses();
+          addLog('course', cc.concept || '', (cc.verified ? '核实课程：' : '取消核实：') + cc.title);
+          toast(cc.verified ? '已标记课程为已核实' : '已取消核实');
+        }
+        return;
+      }
+
+      var del = e.target.closest('[data-course-del]');
+      if(del){
+        var did = del.dataset.courseDel;
+        var l2 = getCourses();
+        var target = l2.filter(function(x){ return x.id === did; })[0];
+        if(!target) return;
+        if(!window.confirm('删除课程“' + target.title + '”及其讲次？')) return;
+        saveCourses(l2.filter(function(x){ return x.id !== did; }));
+        renderCourses();
+        addLog('course', '', '删除课程：' + target.title);
+        toast('课程已删除');
+        return;
+      }
+
+      var epv = e.target.closest('[data-ep-verify]');
+      if(epv){
+        var eid = epv.dataset.epVerify;
+        var l3 = getCourses();
+        var found = false;
+        l3.forEach(function(c){
+          (c.episodes || []).forEach(function(ep){
+            if(ep.id === eid){ ep.verified = !ep.verified; found = true; }
+          });
+        });
+        if(found){ saveCourses(l3); renderCourses(); toast('讲次状态已更新'); }
+        return;
+      }
+
+      var epd = e.target.closest('[data-ep-del]');
+      if(epd){
+        var deid = epd.dataset.epDel;
+        var l4 = getCourses();
+        var removed = false;
+        l4.forEach(function(c){
+          var before = (c.episodes || []).length;
+          c.episodes = (c.episodes || []).filter(function(ep){ return ep.id !== deid; });
+          if(c.episodes.length !== before) removed = true;
+        });
+        if(removed){ saveCourses(l4); renderCourses(); toast('讲次已删除'); }
+        return;
+      }
+    });
+
+    courseList.addEventListener('submit', function(e){
+      var form = e.target.closest('[data-ep-form]');
+      if(!form) return;
+      e.preventDefault();
+      var cid = form.dataset.epForm;
+      var fd = new FormData(form);
+      var title = (fd.get('title') || '').toString().trim();
+      if(!title){ toast('请填写讲次标题'); return; }
+      var list = getCourses();
+      var c = list.filter(function(x){ return x.id === cid; })[0];
+      if(!c) return;
+      c.episodes = c.episodes || [];
+      c.episodes.push({
+        id: uid(),
+        title: title,
+        url: (fd.get('url') || '').toString().trim(),
+        note: (fd.get('note') || '').toString().trim(),
+        verified: fd.get('verified') === 'on'
+      });
+      saveCourses(list);
+      renderCourses();
+      addLog('course', c.concept || '', '添加讲次：' + title);
+      toast('讲次已添加');
+    });
+  }
+
+  var quick = $('#quickAsk');
+  if(quick){
+    quick.addEventListener('click', function(e){
+      var chip = e.target.closest('[data-ask]');
+      if(chip) ask(chip.dataset.ask);
+    });
+  }
+
+  var askBtn = $('#askBtn');
+  if(askBtn) askBtn.addEventListener('click', function(){ ask(); });
+  var question = $('#question');
+  if(question){
+    question.addEventListener('keydown', function(e){
+      if(e.key === 'Enter'){ e.preventDefault(); ask(); }
+    });
+  }
+
+  var clearChat = $('#clearChat');
+  if(clearChat){
+    clearChat.addEventListener('click', function(){
+      store.set('zx06_chat', []);
+      renderChat();
+      toast('对话已清空');
+    });
+  }
+
+  var saveBtn = $('#saveNoteBtn');
+  if(saveBtn) saveBtn.addEventListener('click', saveNote);
+  var cancelEditBtn = $('#cancelEditBtn');
+  if(cancelEditBtn){
+    cancelEditBtn.addEventListener('click', function(){
+      editingNoteId = null;
+      var el = $('#noteInput');
+      if(el) el.value = '';
+      setEditUI(false);
+      toast('已取消编辑');
+    });
+  }
+  var noteInput = $('#noteInput');
+  if(noteInput){
+    noteInput.addEventListener('keydown', function(e){
+      if((e.metaKey || e.ctrlKey) && e.key === 'Enter'){ e.preventDefault(); saveNote(); }
+    });
+  }
+
+  var savedNotes = $('#savedNotes');
+  if(savedNotes){
+    savedNotes.addEventListener('click', function(e){
+      var del = e.target.closest('[data-note-del]');
+      if(del){
+        var id = del.dataset.noteDel;
+        var list = store.get('zx06_notes', []).filter(function(n){ return n.id !== id; });
+        store.set('zx06_notes', list);
+        if(editingNoteId === id){ editingNoteId = null; setEditUI(false); var el = $('#noteInput'); if(el) el.value = ''; }
+        renderNotes();
+        toast('已删除');
+        return;
+      }
+      var edit = e.target.closest('[data-note-edit]');
+      if(edit){
+        var eid = edit.dataset.noteEdit;
+        var notes = store.get('zx06_notes', []);
+        var n = notes.filter(function(x){ return x.id === eid; })[0];
+        if(!n) return;
+        editingNoteId = eid;
+        var ta = $('#noteInput');
+        if(ta){ ta.value = n.text; ta.focus(); }
+        setEditUI(true);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+    });
+  }
+
+  var noteFilter = $('#noteFilter');
+  if(noteFilter){
+    noteFilter.addEventListener('click', function(e){
+      var chip = e.target.closest('[data-filter]');
+      if(!chip) return;
+      noteFilterValue = chip.dataset.filter;
+      $$('#noteFilter .mini-chip').forEach(function(c){ c.classList.toggle('active', c === chip); });
+      renderNotes();
+    });
+  }
+
+  var exportBtn = $('#exportAll');
+  if(exportBtn) exportBtn.addEventListener('click', exportAll);
+
+  var clearBtn = $('#clearAll');
+  if(clearBtn) clearBtn.addEventListener('click', clearAll);
+}
+
+/* ---------- PWA manifest（单文件内联） ---------- */
+
+function injectManifest(){
+  try{
+    var manifest = {
+      name: '知行哲学',
+      short_name: '知行',
+      start_url: '.',
+      display: 'standalone',
+      background_color: '#f4f2eb',
+      theme_color: '#315b49',
+      lang: 'zh-CN'
+    };
+    var blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+    var link = document.createElement('link');
+    link.rel = 'manifest';
+    link.href = URL.createObjectURL(blob);
+    document.head.appendChild(link);
+  }catch(e){}
+}
+
+function hintInstall(){
+  try{
+    var isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+    var standalone = (navigator.standalone === true) || (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
+    if(isMobile && !standalone && !store.get('zx06_hint', false)){
+      setTimeout(function(){
+        toast('可点右上角菜单 → 添加到主屏幕');
+        store.set('zx06_hint', true);
+      }, 1400);
+    }
+  }catch(e){}
+}
+
+/* ---------- 初始化 ---------- */
+
+function init(){
+  migrate();
+  injectManifest();
+  renderHomePath();
+  renderConceptList();
+  renderCourses();
+  renderNotes();
+  renderLog();
+  refreshReadState();
+  renderStats();
+  renderDaily();
+  renderChat();
+  bindEvents();
+
+  var last = store.get('zx06_page', 'home');
+  if(document.getElementById(last)) go(last, false);
+
+  hintInstall();
+}
+
+init();
+
+})();
+</script>
+</body>
+</html>
