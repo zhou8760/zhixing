@@ -7,22 +7,21 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="知行哲学">
-<meta name="format-detection" content="telephone=no">
 <title>知行哲学</title>
 <style>
 :root{
   --bg:#f4f2eb;--paper:#fffefa;--green:#315b49;--deep:#243d33;
   --ink:#28362f;--muted:#6b7770;--gold:#b58b4b;--line:#e8e4d9;--soft:#f3eee3;
-  --sb:env(safe-area-inset-bottom,0px);
-  --st:env(safe-area-inset-top,0px);
+  --sb:env(safe-area-inset-bottom,0px);--st:env(safe-area-inset-top,0px);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased;overscroll-behavior-y:none}
 button{font-family:inherit;font-size:inherit;cursor:pointer;min-height:44px;border:0;background:none;color:inherit}
 button:active{opacity:.72}
-button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 input,textarea,select{font-family:inherit;font-size:16px}
+a{color:var(--green)}
 .app{max-width:480px;min-height:100vh;min-height:100dvh;margin:auto;padding-bottom:calc(82px + var(--sb))}
 header{padding:calc(16px + var(--st)) 18px 10px;display:flex;align-items:center;justify-content:space-between;gap:10px}
 .brand{font:600 25px Georgia,serif;letter-spacing:2px}
@@ -53,7 +52,6 @@ main{padding:8px 16px 4px}
 .chips::-webkit-scrollbar{display:none}
 .chip{white-space:nowrap;border:1px solid var(--line);border-radius:18px;background:var(--paper);padding:7px 11px;font-size:11px;color:var(--muted);min-height:0}
 .chip.active{background:var(--green);color:#fff;border-color:var(--green)}
-.course{display:flex;gap:11px;align-items:center}
 .cover{width:70px;min-width:70px;height:69px;border-radius:9px;background:linear-gradient(145deg,#c9b58e,#849681);display:grid;place-items:center;color:#fff;font:25px Georgia,serif}
 .cover.alt{background:linear-gradient(145deg,#b5a58e,#657b70)}
 .concept{cursor:pointer}
@@ -94,11 +92,12 @@ nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(480px,
 nav button{border:0;background:none;color:#89918a;font-size:10px;line-height:1.2;min-height:0;padding:6px 0}
 nav span{display:block;font-size:20px;margin-bottom:2px;line-height:1}
 nav button.active{color:var(--green);font-weight:700}
-#toast{position:fixed;left:50%;bottom:calc(96px + var(--sb));transform:translate(-50%,8px);background:var(--deep);color:#fff;padding:10px 16px;border-radius:22px;font-size:12px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:50;max-width:80%;text-align:center}
+#toast{position:fixed;left:50%;bottom:calc(96px + var(--sb));transform:translate(-50%,8px);background:var(--deep);color:#fff;padding:10px 16px;border-radius:22px;font-size:12px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:60;max-width:80%;text-align:center}
 #toast.show{opacity:1;transform:translate(-50%,0)}
 .status{display:inline-block;font-size:10px;padding:3px 7px;border-radius:6px;margin-left:6px;vertical-align:middle;font-weight:600}
 .status.ok{background:#e3f0e3;color:#2e6b3e}
 .status.todo{background:#f3eee3;color:#8b7047}
+.status.play{background:#e3eef7;color:#2e5a7a}
 .source-item{border-left:2px solid var(--line);padding:8px 10px;margin:6px 0;background:#faf8f3;border-radius:0 8px 8px 0}
 .source-item .src-type{font-size:10px;color:var(--muted)}
 .source-item p{margin:4px 0 0;font-size:12px;line-height:1.7;color:#4a564f}
@@ -128,16 +127,54 @@ nav button.active{color:var(--green);font-weight:700}
 .course-body{display:none;padding:0 14px 14px;border-top:1px solid var(--line)}
 .course-card.open .course-body{display:block}
 .course-card.open .arrow{transform:rotate(90deg)}
-.episode{border:1px solid var(--line);border-radius:9px;padding:9px 10px;margin:7px 0;background:#faf8f3}
-.episode h5{margin:0 0 3px;font-size:12px;font-weight:600}
-.episode .ep-url{font-size:10px;color:var(--green);word-break:break-all;margin-top:3px}
-.episode .ep-note{font-size:10px;color:var(--muted);margin-top:3px;line-height:1.5}
-.episode .ep-row{display:flex;justify-content:space-between;align-items:center;margin-top:6px;gap:6px}
+.episode{border:1px solid var(--line);border-radius:9px;padding:9px 10px;margin:7px 0;background:#faf8f3;cursor:pointer}
+.episode h5{margin:0 0 3px;font-size:12px;font-weight:600;display:flex;justify-content:space-between;align-items:center;gap:6px}
+.episode h5 .ep-play{font-size:11px;color:var(--green);font-weight:600;white-space:nowrap}
+.episode.playable{border-color:#c9dcc9;background:#f6faf6}
+.ep-url{display:block;font-size:10px;color:var(--green);word-break:break-all;margin-top:3px}
+.ep-note{font-size:10px;color:var(--muted);margin-top:3px;line-height:1.5}
+.ep-row{display:flex;justify-content:space-between;align-items:center;margin-top:6px;gap:6px}
 .course-note{font-size:10px;color:var(--muted);line-height:1.6;margin:8px 0}
 .chip-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:9px}
 .mini-chip{border:1px solid var(--line);border-radius:14px;background:var(--paper);padding:5px 9px;font-size:11px;color:var(--muted);min-height:0}
 .mini-chip.active{background:var(--green);color:#fff;border-color:var(--green)}
 .danger{color:#9a4a3a;border-color:#e8d5cf}
+.src-links{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 4px}
+.src-links a{font-size:11px;padding:7px 11px;border:1px solid var(--line);border-radius:16px;background:var(--paper);color:var(--green);text-decoration:none;min-height:0}
+.concept-chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.concept-chips button{font-size:10px;padding:5px 9px;border:1px solid #d9e3d9;border-radius:12px;background:#f3f8f3;color:var(--green);min-height:0}
+.rel-course{display:flex;justify-content:space-between;align-items:center;gap:8px;border:1px solid var(--line);border-radius:9px;padding:9px 10px;margin:6px 0;background:#faf8f3}
+.rel-course b{font-size:12px;display:block}
+.rel-course span{font-size:10px;color:var(--muted);display:block;margin-top:2px}
+.rel-course button{min-height:0;font-size:11px;color:var(--green);border:1px solid var(--line);border-radius:14px;padding:6px 10px;background:var(--paper);white-space:nowrap}
+.mini-check{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--ink);min-height:38px;padding:0 8px;border:1px solid var(--line);border-radius:9px;background:var(--paper)}
+.mini-check input{width:auto;min-height:0}
+
+/* V0.8 纯净播放器 */
+.player-overlay{position:fixed;inset:0;background:var(--deep);z-index:100;display:none;flex-direction:column;padding-top:var(--st)}
+.player-overlay.show{display:flex}
+.player-head{display:flex;align-items:center;gap:10px;padding:8px 14px;color:#fff;flex:none}
+.player-head button{color:#fff;font-size:13px;min-height:40px;padding:0 8px}
+.player-title{font-size:13px;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#e8edea}
+.player-frame-wrap{position:relative;width:100%;padding-top:56.25%;background:#000;flex:none}
+.player-frame-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
+.player-noembed{padding:22px 16px;color:#d8e0da;font-size:12px;line-height:1.8;background:#1c2f27}
+.player-noembed a{color:#e7d6b2;display:inline-block;margin-top:8px;padding:9px 14px;border:1px solid #4a6357;border-radius:18px;text-decoration:none;font-size:12px}
+.player-list-head{display:flex;justify-content:space-between;align-items:center;padding:12px 16px 8px;color:#d8e0da;font-size:12px;flex:none}
+.player-list{flex:1;overflow-y:auto;padding:0 12px calc(24px + var(--sb));-webkit-overflow-scrolling:touch}
+.pl-item{display:flex;gap:10px;align-items:flex-start;padding:11px 12px;border-radius:10px;background:rgba(255,255,255,.06);margin-bottom:7px;color:#e8edea;font-size:12px;cursor:pointer;border:1px solid transparent}
+.pl-item.current{background:var(--gold);color:#243d33;font-weight:600}
+.pl-item.current .pl-badge{color:#5a4a2a}
+.pl-item .pl-idx{min-width:22px;opacity:.65;font-size:11px;padding-top:2px}
+.pl-item .pl-main{flex:1;min-width:0}
+.pl-item .pl-title{line-height:1.5;word-break:break-word}
+.pl-item .pl-badge{font-size:10px;opacity:.75;margin-top:2px}
+.pl-item .pl-check{color:#7fce9a;font-size:11px;padding-top:2px}
+.pl-item.current .pl-check{color:#243d33}
+.player-empty{padding:20px 16px;color:#a8b6ae;font-size:12px;line-height:1.8}
+.player-add{margin:10px 12px calc(20px + var(--sb));padding:12px;border:1px dashed #4a6357;border-radius:12px;color:#d8e0da;font-size:12px;text-align:center;line-height:1.7}
+.player-add b{color:#e7d6b2;font-weight:600}
+
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -145,7 +182,7 @@ nav button.active{color:var(--green);font-weight:700}
 <div class="app">
 <header>
   <div><div class="brand">知行哲学</div><div class="sub">在哲学中认识自己，理解世界</div></div>
-  <div class="badge">MVP · V0.6</div>
+  <div class="badge">MVP · V0.8</div>
 </header>
 
 <main>
@@ -179,7 +216,7 @@ nav button.active{color:var(--green);font-weight:700}
 </section>
 
 <section id="courses" class="page">
-  <div class="section"><h2>课程中心</h2><span class="muted">索引 + 来源管理</span></div>
+  <div class="section"><h2>课程中心</h2><span class="muted">视频集 + 来源管理</span></div>
   <input class="search" id="courseSearch" placeholder="搜索课程主题或关键词" autocomplete="off">
   <div class="chips" id="courseChips">
     <button class="chip active" data-cat="all">全部</button>
@@ -191,15 +228,17 @@ nav button.active{color:var(--green);font-weight:700}
 
   <div class="row" style="margin-bottom:10px">
     <button class="ghost" id="addCourseBtn">＋ 添加课程来源</button>
-    <button class="linkbtn" id="toggleVerifyHelp">什么是“已核实”？</button>
+    <button class="linkbtn" id="toggleVerifyHelp">怎么用“视频集”？</button>
   </div>
   <div class="card" id="verifyHelp" style="display:none">
-    <p><b>已核实</b>：你亲自看过该课程/讲次，确认了标题、讲师、平台、链接、发布时间可访问，且内容与主题相符。</p>
-    <p style="margin-top:7px"><b>待核实</b>：主题索引或他人转述，尚未逐项确认。AI 助手在“王德峰思想线索”一层只引用你标记为已核实的来源。</p>
+    <p><b>纯净视频集</b>：把 B站 / YouTube 的课程链接粘贴进来，系统自动解析并内嵌播放。播放列表里只有你添加的讲次，没有推荐流和短视频入口。</p>
+    <p style="margin-top:7px"><b>怎么找链接</b>：在 B站 搜索“王德峰 阳明心学”“王德峰 传习录”等关键词，筛选时长较长的合集视频；点进视频页，地址栏里的 <code>BV...</code> 就是可粘贴的链接。</p>
+    <p style="margin-top:7px"><b>支持格式</b>：B站视频链接、BV号、YouTube 链接。其他平台（如 MOOC）会提供外部打开按钮。</p>
+    <p style="margin-top:7px"><b>已核实</b>：你亲自看过该讲次，确认标题和内容相符。AI 助手只引用已核实的来源。</p>
   </div>
 
   <form id="addCourseForm" class="form-card" style="display:none">
-    <div class="form-row"><label>课程标题</label><input name="title" required placeholder="例如：阳明心学十讲"></div>
+    <div class="form-row"><label>课程标题</label><input name="title" required placeholder="例如：王德峰 阳明心学"></div>
     <div class="form-row"><label>主题</label><input name="topic" placeholder="例如：心即理 · 知行合一"></div>
     <div class="form-row"><label>分类</label>
       <select name="category">
@@ -210,15 +249,15 @@ nav button.active{color:var(--green);font-weight:700}
       </select>
     </div>
     <div class="form-row"><label>讲师</label><input name="lecturer" placeholder="例如：王德峰"></div>
-    <div class="form-row"><label>来源平台</label><input name="platform" placeholder="例如：某视频平台 / 校内课程"></div>
-    <div class="form-row"><label>关联概念</label>
-      <select name="concept">
-        <option value="">（不指定）</option>
-        <option value="心即理">心即理</option>
-        <option value="知行合一">知行合一</option>
-        <option value="致良知">致良知</option>
-        <option value="事上磨炼">事上磨炼</option>
-      </select>
+    <div class="form-row"><label>来源平台</label><input name="platform" placeholder="例如：B站 / YouTube / 校内课程"></div>
+    <div class="form-row"><label>搜索关键词</label><input name="searchQuery" placeholder="例如：王德峰 阳明心学"></div>
+    <div class="form-row"><label>关联概念（可多选）</label>
+      <div class="row" style="gap:6px">
+        <label class="mini-check"><input type="checkbox" name="concept" value="心即理">心即理</label>
+        <label class="mini-check"><input type="checkbox" name="concept" value="知行合一">知行合一</label>
+        <label class="mini-check"><input type="checkbox" name="concept" value="致良知">致良知</label>
+        <label class="mini-check"><input type="checkbox" name="concept" value="事上磨炼">事上磨炼</label>
+      </div>
     </div>
     <div class="form-row"><label>备注</label><textarea name="note" placeholder="来源是否可访问、授权状态、待核实项……"></textarea></div>
     <div class="row">
@@ -229,7 +268,7 @@ nav button.active{color:var(--green);font-weight:700}
 
   <div id="courseList"></div>
   <p class="empty" id="courseEmpty" style="display:none">没有匹配的课程主题。</p>
-  <p class="note">说明：初始四条是主题索引占位，不代表存在同名完整课程。课程来源、讲次、链接和核实状态由你逐项填写并保存在本机。未核实前不提供搬运或下载。</p>
+  <p class="note">说明：初始四条是主题索引占位，不代表存在同名完整课程。课程和讲次链接由你从 B站 / YouTube 找到后粘贴进来，保存在本机。请自行确认内容与授权状态；本工具不提供搬运或下载。</p>
 </section>
 
 <section id="knowledge" class="page">
@@ -317,6 +356,20 @@ nav button.active{color:var(--green);font-weight:700}
 </nav>
 </div>
 
+<!-- 纯净播放器 -->
+<div id="playerOverlay" class="player-overlay" role="dialog" aria-modal="true" aria-label="课程视频集">
+  <div class="player-head">
+    <button id="playerClose">‹ 返回</button>
+    <div class="player-title" id="playerTitle"></div>
+  </div>
+  <div class="player-frame-wrap" id="playerFrameWrap"></div>
+  <div class="player-list-head">
+    <span id="playerListHead">视频列表</span>
+    <span id="playerProgress"></span>
+  </div>
+  <div class="player-list" id="playerList"></div>
+</div>
+
 <div id="toast"></div>
 
 <script>
@@ -335,10 +388,8 @@ function uid(){ return Date.now().toString(36) + Math.random().toString(36).slic
 
 var store = {
   get: function(key, fallback){
-    try{
-      var v = localStorage.getItem(key);
-      return v === null ? fallback : JSON.parse(v);
-    }catch(e){ return fallback; }
+    try{ var v = localStorage.getItem(key); return v === null ? fallback : JSON.parse(v); }
+    catch(e){ return fallback; }
   },
   set: function(key, value){
     try{ localStorage.setItem(key, JSON.stringify(value)); }catch(e){}
@@ -360,7 +411,7 @@ function go(id, scroll){
   if(!target) return;
   $$('.page').forEach(function(p){ p.classList.toggle('active', p === target); });
   $$('nav button').forEach(function(b){ b.classList.toggle('active', b.dataset.id === id); });
-  store.set('zx06_page', id);
+  store.set('zx08_page', id);
   if(scroll !== false) window.scrollTo(0, 0);
 }
 
@@ -373,7 +424,41 @@ function fmtTime(iso){
   return (d.getMonth() + 1) + '月' + d.getDate() + '日 ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
 }
 
-/* ---------- 数据 ---------- */
+/* ---------- 视频链接解析 ---------- */
+
+function parseVideoUrl(url){
+  url = (url || '').trim();
+  if(!url) return null;
+
+  var m = url.match(/bilibili\.com\/video\/(BV[0-9A-Za-z]+)/i);
+  if(m) return {
+    platform: 'bilibili',
+    id: m[1],
+    embed: 'https://player.bilibili.com/player.html?bvid=' + m[1] + '&page=1&high_quality=1&danmaku=0&autoplay=0'
+  };
+
+  m = url.match(/^(BV[0-9A-Za-z]{10,})$/);
+  if(m) return {
+    platform: 'bilibili',
+    id: m[1],
+    embed: 'https://player.bilibili.com/player.html?bvid=' + m[1] + '&page=1&high_quality=1&danmaku=0&autoplay=0'
+  };
+
+  m = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([0-9A-Za-z_-]{11})/);
+  if(m) return {
+    platform: 'youtube',
+    id: m[1],
+    embed: 'https://www.youtube.com/embed/' + m[1]
+  };
+
+  return null;
+}
+
+function platformName(p){
+  return p === 'bilibili' ? 'B站' : p === 'youtube' ? 'YouTube' : '外部链接';
+}
+
+/* ---------- 概念数据 ---------- */
 
 var ORDER = ['心即理', '知行合一', '致良知', '事上磨炼'];
 
@@ -527,10 +612,10 @@ var DAILY = [
 ];
 
 var DEFAULT_COURSES = [
-  { id: 'c-cn', title: '阳明心学相关讲授', category: 'cn', topic: '心即理 · 知行合一 · 致良知 · 事上磨炼', lecturer: '', platform: '', concept: '', verified: false, note: '主题索引占位，待补充准确课程名、讲次、平台与链接。', episodes: [] },
-  { id: 'c-dao', title: '《道德经》与道家思想', category: 'dao', topic: '道 · 自然 · 无为 · 反者道之动', lecturer: '', platform: '', concept: '', verified: false, note: '主题索引占位。', episodes: [] },
-  { id: 'c-chan', title: '《六祖坛经》与禅宗', category: 'chan', topic: '自性 · 明心见性 · 禅宗思想', lecturer: '', platform: '', concept: '', verified: false, note: '主题索引占位。', episodes: [] },
-  { id: 'c-west', title: '西方哲学思想', category: 'west', topic: '古希腊哲学 · 近代哲学 · 现代思想', lecturer: '', platform: '', concept: '', verified: false, note: '主题索引占位。', episodes: [] }
+  { id: 'c-cn', title: '阳明心学相关讲授', category: 'cn', topic: '心即理 · 知行合一 · 致良知 · 事上磨炼', lecturer: '王德峰（待核实）', platform: '', concepts: ['心即理', '知行合一', '致良知', '事上磨炼'], searchQuery: '王德峰 阳明心学', verified: false, note: '主题索引占位。请用下方搜索入口找到具体课程，把 B站 / YouTube 链接添加为讲次，即可自动生成纯净视频集。', episodes: [] },
+  { id: 'c-dao', title: '《道德经》与道家思想', category: 'dao', topic: '道 · 自然 · 无为 · 反者道之动', lecturer: '', platform: '', concepts: [], searchQuery: '道德经 王德峰', verified: false, note: '主题索引占位。', episodes: [] },
+  { id: 'c-chan', title: '《六祖坛经》与禅宗', category: 'chan', topic: '自性 · 明心见性 · 禅宗思想', lecturer: '', platform: '', concepts: [], searchQuery: '六祖坛经 王德峰', verified: false, note: '主题索引占位。', episodes: [] },
+  { id: 'c-west', title: '西方哲学思想', category: 'west', topic: '古希腊哲学 · 近代哲学 · 现代思想', lecturer: '', platform: '', concepts: [], searchQuery: '西方哲学史 王德峰', verified: false, note: '主题索引占位。', episodes: [] }
 ];
 
 var CAT_NAMES = { cn: '中国哲学', dao: '道家', chan: '佛学', west: '西方哲学' };
@@ -541,30 +626,25 @@ var WELCOME = '你好！你可以问：\n• 知行合一如何理解？\n• �
 
 var editingNoteId = null;
 var noteFilterValue = 'all';
+var playerState = { courseId: null, index: 0 };
 
 /* ---------- 迁移 ---------- */
 
 function migrate(){
-  if(store.get('zx06_notes', null) !== null) return;
-  var old05 = store.get('zx05_notes', null);
-  if(old05 && Array.isArray(old05)){
-    store.set('zx06_notes', old05);
-  }
-  var r05 = store.get('zx05_read', null);
-  if(r05) store.set('zx06_read', r05);
-  var c05 = store.get('zx05_courses', null);
-  if(c05) store.set('zx06_courses', c05);
-  var l05 = store.get('zx05_log', null);
-  if(l05) store.set('zx06_log', l05);
+  if(store.get('zx08_notes', null) !== null) return;
+  ['notes','read','courses','log','chat'].forEach(function(k){
+    var v = store.get('zx07_' + k, null);
+    if(v !== null) store.set('zx08_' + k, v);
+  });
 }
 
 /* ---------- 学习记录 ---------- */
 
 function addLog(type, concept, detail){
-  var log = store.get('zx06_log', []);
+  var log = store.get('zx08_log', []);
   log.unshift({ time: new Date().toISOString(), type: type, concept: concept || '', detail: detail || '' });
   if(log.length > 100) log.length = 100;
-  store.set('zx06_log', log);
+  store.set('zx08_log', log);
   renderLog();
   renderStats();
 }
@@ -572,12 +652,12 @@ function addLog(type, concept, detail){
 function renderLog(){
   var wrap = $('#logList');
   if(!wrap) return;
-  var log = store.get('zx06_log', []);
+  var log = store.get('zx08_log', []);
   if(!log.length){
     wrap.innerHTML = '<p class="muted">还没有学习记录。打开一个概念或保存一条笔记后会出现在这里。</p>';
     return;
   }
-  var typeNames = { open: '浏览概念', note: '保存笔记', edit: '更新笔记', course: '课程操作' };
+  var typeNames = { open: '浏览概念', note: '保存笔记', edit: '更新笔记', course: '课程操作', play: '播放视频' };
   wrap.innerHTML = log.slice(0, 12).map(function(it){
     return '<div class="log-item"><b>' + esc(typeNames[it.type] || it.type) + '</b>' +
       (it.concept ? ' · ' + esc(it.concept) : '') +
@@ -589,15 +669,15 @@ function renderLog(){
 /* ---------- 已读与统计 ---------- */
 
 function markRead(name){
-  var read = new Set(store.get('zx06_read', []));
+  var read = new Set(store.get('zx08_read', []));
   if(read.has(name)) return;
   read.add(name);
-  store.set('zx06_read', Array.from(read));
+  store.set('zx08_read', Array.from(read));
   refreshReadState();
 }
 
 function refreshReadState(){
-  var read = new Set(store.get('zx06_read', []));
+  var read = new Set(store.get('zx08_read', []));
   $$('[data-concept-card]').forEach(function(el){
     el.classList.toggle('read', read.has(el.dataset.conceptCard));
   });
@@ -611,9 +691,9 @@ function refreshReadState(){
 }
 
 function renderStats(){
-  var notes = store.get('zx06_notes', []);
-  var log = store.get('zx06_log', []);
-  var read = store.get('zx06_read', []);
+  var notes = store.get('zx08_notes', []);
+  var log = store.get('zx08_log', []);
+  var read = store.get('zx08_read', []);
   var statNotes = $('#statNotes');
   var statLog = $('#statLog');
   if(statNotes) statNotes.textContent = notes.length;
@@ -635,6 +715,245 @@ function renderHomePath(){
       '<span class="arrow" aria-hidden="true">›</span></div>' +
       '<p>' + c.brief + '</p><span class="tag">' + c.tag + '</span></div>';
   }).join('');
+}
+
+/* ---------- 课程数据 ---------- */
+
+function normalizeCourse(c){
+  if(!c.concepts) c.concepts = c.concept ? [c.concept] : [];
+  if(!Array.isArray(c.concepts)) c.concepts = [];
+  if(!c.episodes) c.episodes = [];
+  if(!c.searchQuery) c.searchQuery = c.title || '';
+  return c;
+}
+
+function getCourses(){
+  var c = store.get('zx08_courses', null);
+  if(!c){
+    c = JSON.parse(JSON.stringify(DEFAULT_COURSES));
+    store.set('zx08_courses', c);
+  }
+  c.forEach(normalizeCourse);
+  return c;
+}
+
+function saveCourses(list){ store.set('zx08_courses', list); }
+
+function searchLinksFor(c){
+  var q = encodeURIComponent(c.searchQuery || c.title || '');
+  return [
+    { label: 'B站搜索', url: 'https://search.bilibili.com/all?keyword=' + q + '&order=pubdate&duration=4' },
+    { label: 'YouTube', url: 'https://www.youtube.com/results?search_query=' + q },
+    { label: '豆瓣', url: 'https://www.douban.com/search?q=' + q }
+  ];
+}
+
+function countPlayable(c){
+  return (c.episodes || []).filter(function(ep){ return !!parseVideoUrl(ep.url); }).length;
+}
+
+function renderCourses(){
+  var wrap = $('#courseList');
+  if(!wrap) return;
+  var courses = getCourses();
+  wrap.innerHTML = courses.map(function(c){
+    var status = c.verified ? '<span class="status ok">已核实</span>' : '<span class="status todo">待核实</span>';
+    var eps = (c.episodes || []);
+    var playable = countPlayable(c);
+
+    var epHtml = eps.length ? eps.map(function(ep, idx){
+      var pv = parseVideoUrl(ep.url);
+      var epStatus = ep.verified ? '<span class="status ok">已核实</span>' : '<span class="status todo">待核实</span>';
+      var url = (ep.url || '').trim();
+      var urlHtml = pv
+        ? '<a class="ep-url" href="' + esc(url) + '" target="_blank" rel="noopener" data-no-play="1">' + platformName(pv.platform) + ' · ' + esc(pv.id) + ' ↗</a>'
+        : (url ? '<div class="ep-url">' + esc(url) + '</div>' : '');
+
+      var headTitle = '<span>' + esc(ep.title) + epStatus + '</span>';
+      var playHint = pv ? '<span class="ep-play">▶ 播放</span>' : '';
+      return '<div class="episode' + (pv ? ' playable' : '') + '" data-ep-open="' + c.id + '" data-ep-index="' + idx + '">' +
+        '<h5>' + headTitle + playHint + '</h5>' +
+        urlHtml +
+        (ep.note ? '<div class="ep-note">' + esc(ep.note) + '</div>' : '') +
+        '<div class="ep-row">' +
+          '<button class="linkbtn" data-ep-verify="' + ep.id + '">' + (ep.verified ? '取消核实' : '标记已核实') + '</button>' +
+          '<button class="linkbtn danger" data-ep-del="' + ep.id + '">删除讲次</button>' +
+        '</div>' +
+      '</div>';
+    }).join('') : '<p class="muted" style="margin:8px 0">还没有讲次。添加讲次时粘贴 B站 或 YouTube 链接，系统会自动解析成可播放的视频。</p>';
+
+    var cat = CAT_NAMES[c.category] || '其他';
+    var meta = [];
+    if(c.lecturer) meta.push('讲师：' + esc(c.lecturer));
+    if(c.platform) meta.push('平台：' + esc(c.platform));
+    meta.push(cat);
+
+    var conceptChips = (c.concepts || []).map(function(name){
+      return '<button data-course-concept="' + esc(name) + '">' + esc(name) + '</button>';
+    }).join('');
+
+    var links = searchLinksFor(c);
+    var linksHtml = links.map(function(l){
+      return '<a href="' + l.url + '" target="_blank" rel="noopener">' + l.label + ' →</a>';
+    }).join('');
+
+    var playAllBtn = playable > 0
+      ? '<button class="btn" style="margin-top:8px" data-course-play="' + c.id + '">▶ 打开视频集（' + playable + ' 个可播放）</button>'
+      : '';
+
+    return '<div class="card course-card' + (c.open ? ' open' : '') + '" data-course-card="' + c.id + '" data-cat="' + esc(c.category || '') + '">' +
+      '<div class="course-head" data-course-toggle="' + c.id + '">' +
+        '<div class="cover' + (c.category === 'west' || c.category === 'dao' ? ' alt' : '') + '">' + esc(String(c.title || '课').slice(0, 1)) + '</div>' +
+        '<div class="course-info">' +
+          '<h3>' + esc(c.title) + '</h3>' +
+          '<p>' + esc(c.topic || '') + '</p>' +
+          '<div class="course-meta">' + status + '<span>' + eps.length + ' 讲</span>' +
+            (playable ? '<span class="status play">' + playable + ' 可播放</span>' : '') +
+            meta.map(function(m){ return '<span>' + m + '</span>'; }).join('') +
+          '</div>' +
+          (conceptChips ? '<div class="concept-chips">' + conceptChips + '</div>' : '') +
+        '</div>' +
+        '<span class="arrow" aria-hidden="true">›</span>' +
+      '</div>' +
+      '<div class="course-body">' +
+        (c.note ? '<div class="course-note">' + esc(c.note) + '</div>' : '') +
+        playAllBtn +
+        '<div class="src-links">' + linksHtml + '</div>' +
+        '<p class="course-note">搜索入口用于查找真实课程；找到后把链接粘贴到下方讲次表单，即可变成可播放的视频集。</p>' +
+        epHtml +
+        '<form class="form-card" data-ep-form="' + c.id + '">' +
+          '<div class="form-row"><label>讲次标题</label><input name="title" required placeholder="例如：第 1 讲 心即理"></div>' +
+          '<div class="form-row"><label>视频链接（粘贴 B站 BV号 / 链接，或 YouTube 链接）</label><input name="url" placeholder="BV1xx411c7mD 或 https://www.bilibili.com/video/BV..."></div>' +
+          '<div class="form-row"><label>备注</label><input name="note" placeholder="发布时间、时间戳、授权状态……"></div>' +
+          '<div class="row">' +
+            '<button type="submit" class="btn">添加讲次</button>' +
+            '<label style="font-size:11px;color:var(--muted);display:flex;align-items:center;gap:5px;min-height:44px">' +
+              '<input type="checkbox" name="verified" style="width:auto;min-height:0"> 我核对过链接' +
+            '</label>' +
+          '</div>' +
+        '</form>' +
+        '<div class="row" style="margin-top:6px">' +
+          '<button class="ghost" data-course-verify="' + c.id + '">' + (c.verified ? '取消核实' : '标记课程已核实') + '</button>' +
+          '<button class="ghost danger" data-course-del="' + c.id + '">删除课程</button>' +
+        '</div>' +
+      '</div>' +
+    '</div>';
+  }).join('');
+  applyCourseFilter();
+}
+
+function applyCourseFilter(){
+  var input = $('#courseSearch');
+  var q = (input ? input.value : '').trim().toLowerCase();
+  var active = $('#courseChips .chip.active');
+  var cat = active ? active.dataset.cat : 'all';
+  var shown = 0;
+  $$('#courseList .course-card').forEach(function(card){
+    var hay = card.innerText.toLowerCase();
+    var show = (!q || hay.indexOf(q) !== -1) && (cat === 'all' || card.dataset.cat === cat);
+    card.style.display = show ? '' : 'none';
+    if(show) shown++;
+  });
+  var empty = $('#courseEmpty');
+  if(empty) empty.style.display = shown ? 'none' : 'block';
+}
+
+function getVerifiedCoursesFor(conceptName){
+  var courses = getCourses();
+  var out = [];
+  courses.forEach(function(c){
+    if(!c.verified) return;
+    if((c.concepts || []).indexOf(conceptName) === -1) return;
+    var eps = (c.episodes || []).filter(function(ep){ return ep.verified; });
+    if(!eps.length) return;
+    out.push({ course: c, episodes: eps });
+  });
+  return out;
+}
+
+function openCourse(id){
+  var list = getCourses();
+  var c = list.filter(function(x){ return x.id === id; })[0];
+  if(!c) return;
+  c.open = true;
+  saveCourses(list);
+  renderCourses();
+  go('courses');
+  requestAnimationFrame(function(){
+    setTimeout(function(){
+      var card = document.querySelector('[data-course-card="' + id + '"]');
+      if(card) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 60);
+  });
+}
+
+/* ---------- 纯净播放器 ---------- */
+
+function getPlayableList(course){
+  return (course.episodes || []).map(function(ep, idx){
+    var pv = parseVideoUrl(ep.url);
+    return { ep: ep, idx: idx, pv: pv };
+  }).filter(function(x){ return !!x.pv; });
+}
+
+function renderPlayer(courseId, targetIndex){
+  var courses = getCourses();
+  var c = courses.filter(function(x){ return x.id === courseId; })[0];
+  if(!c) return;
+  var list = getPlayableList(c);
+  if(!list.length){
+    toast('这门课还没有可播放的讲次');
+    return;
+  }
+  var pos = list.findIndex(function(x){ return x.idx === targetIndex; });
+  if(pos === -1) pos = 0;
+  playerState.courseId = courseId;
+  playerState.index = pos;
+
+  var current = list[pos];
+  var overlay = $('#playerOverlay');
+  overlay.classList.add('show');
+  document.body.style.overflow = 'hidden';
+
+  $('#playerTitle').textContent = (current.ep.title || '未命名讲次') + ' · ' + platformName(current.pv.platform);
+  $('#playerListHead').textContent = c.title + ' · 视频集';
+  $('#playerProgress').textContent = (pos + 1) + ' / ' + list.length;
+
+  var frameWrap = $('#playerFrameWrap');
+  frameWrap.innerHTML = '<iframe src="' + current.pv.embed + '" allowfullscreen allow="autoplay; fullscreen; picture-in-picture; encrypted-media" referrerpolicy="no-referrer"></iframe>';
+
+  var listEl = $('#playerList');
+  var html = list.map(function(item, i){
+    var isCur = i === pos;
+    var check = item.ep.verified ? '<span class="pl-check">✓</span>' : '';
+    return '<div class="pl-item' + (isCur ? ' current' : '') + '" data-pl-index="' + i + '">' +
+      '<span class="pl-idx">' + (i + 1) + '</span>' +
+      '<div class="pl-main">' +
+        '<div class="pl-title">' + esc(item.ep.title || '未命名讲次') + '</div>' +
+        '<div class="pl-badge">' + platformName(item.pv.platform) + ' · ' + esc(item.pv.id) + '</div>' +
+      '</div>' +
+      check +
+    '</div>';
+  }).join('');
+  listEl.innerHTML = html;
+  listEl.scrollTop = 0;
+
+  addLog('play', (c.concepts || []).join('、'), c.title + ' · ' + (current.ep.title || ''));
+
+  var currentEl = listEl.querySelector('.pl-item.current');
+  if(currentEl){
+    requestAnimationFrame(function(){
+      currentEl.scrollIntoView({ block: 'nearest' });
+    });
+  }
+}
+
+function closePlayer(){
+  var overlay = $('#playerOverlay');
+  if(!overlay) return;
+  overlay.classList.remove('show');
+  document.body.style.overflow = '';
+  $('#playerFrameWrap').innerHTML = '';
 }
 
 /* ---------- 知识库 ---------- */
@@ -686,6 +1005,23 @@ function renderConceptDetail(name){
     '</button>';
   }).join('');
 
+  var courses = getCourses();
+  var relCourses = courses.filter(function(cc){
+    return (cc.concepts || []).indexOf(name) !== -1;
+  });
+  var relCourseHtml = relCourses.length ? relCourses.map(function(cc){
+    var vEps = (cc.episodes || []).filter(function(ep){ return ep.verified; }).length;
+    var pCount = countPlayable(cc);
+    return '<div class="rel-course">' +
+      '<div><b>' + esc(cc.title) + '</b>' +
+        '<span>' + (cc.lecturer ? esc(cc.lecturer) + ' · ' : '') +
+          (cc.verified ? '课程已核实' : '待核实') + ' · ' + vEps + ' 个已核实讲次' +
+          (pCount ? ' · ' + pCount + ' 可播放' : '') +
+        '</span></div>' +
+      '<button data-rel-course="' + cc.id + '">查看课程 ›</button>' +
+    '</div>';
+  }).join('') : '<p class="muted">还没有关联到该概念的课程。可在「课程」页把课程关联到「' + name + '」。</p>';
+
   d.innerHTML =
     '<div class="detail-head"><h3>' + name + '</h3>' +
       '<button class="linkbtn" data-note="' + name + '">围绕它写笔记 ›</button></div>' +
@@ -694,6 +1030,7 @@ function renderConceptDetail(name){
     '<h4>生活案例</h4>' + cases +
     '<h4>继续思考</h4><ul>' + c.questions.map(function(q){ return '<li>' + esc(q) + '</li>'; }).join('') + '</ul>' +
     '<h4>生活练习</h4><p>' + esc(c.practice) + '</p>' +
+    '<h4>相关课程</h4>' + relCourseHtml +
     '<h4>相关概念</h4><div class="relation">' + related + '</div>';
 
   d.classList.add('show');
@@ -719,115 +1056,10 @@ function applyConceptFilter(){
   if(empty) empty.style.display = shown ? 'none' : 'block';
 }
 
-/* ---------- 课程管理 ---------- */
-
-function getCourses(){
-  var c = store.get('zx06_courses', null);
-  if(!c){
-    c = JSON.parse(JSON.stringify(DEFAULT_COURSES));
-    store.set('zx06_courses', c);
-  }
-  return c;
-}
-
-function saveCourses(list){ store.set('zx06_courses', list); }
-
-function renderCourses(){
-  var wrap = $('#courseList');
-  if(!wrap) return;
-  var courses = getCourses();
-  wrap.innerHTML = courses.map(function(c){
-    var status = c.verified ? '<span class="status ok">已核实</span>' : '<span class="status todo">待核实</span>';
-    var eps = (c.episodes || []);
-    var epHtml = eps.length ? eps.map(function(ep){
-      var epStatus = ep.verified ? '<span class="status ok">已核实</span>' : '<span class="status todo">待核实</span>';
-      return '<div class="episode">' +
-        '<h5>' + esc(ep.title) + epStatus + '</h5>' +
-        (ep.url ? '<div class="ep-url">' + esc(ep.url) + '</div>' : '') +
-        (ep.note ? '<div class="ep-note">' + esc(ep.note) + '</div>' : '') +
-        '<div class="ep-row">' +
-          '<button class="linkbtn" data-ep-verify="' + ep.id + '">' + (ep.verified ? '取消核实' : '标记已核实') + '</button>' +
-          '<button class="linkbtn danger" data-ep-del="' + ep.id + '">删除讲次</button>' +
-        '</div>' +
-      '</div>';
-    }).join('') : '<p class="muted" style="margin:8px 0">还没有讲次。添加讲次时请填写标题、链接和出处说明。</p>';
-
-    var cat = CAT_NAMES[c.category] || '其他';
-    var meta = [];
-    if(c.lecturer) meta.push('讲师：' + esc(c.lecturer));
-    if(c.platform) meta.push('平台：' + esc(c.platform));
-    meta.push(cat);
-    if(c.concept) meta.push('关联：' + esc(c.concept));
-
-    return '<div class="card course-card' + (c.open ? ' open' : '') + '" data-course-card="' + c.id + '" data-cat="' + esc(c.category || '') + '">' +
-      '<div class="course-head" data-course-toggle="' + c.id + '">' +
-        '<div class="cover' + (c.category === 'west' || c.category === 'dao' ? ' alt' : '') + '">' + esc(String(c.title || '课').slice(0, 1)) + '</div>' +
-        '<div class="course-info">' +
-          '<h3>' + esc(c.title) + '</h3>' +
-          '<p>' + esc(c.topic || '') + '</p>' +
-          '<div class="course-meta">' + status + '<span>' + eps.length + ' 讲</span>' +
-            meta.map(function(m){ return '<span>' + m + '</span>'; }).join('') +
-          '</div>' +
-        '</div>' +
-        '<span class="arrow" aria-hidden="true">›</span>' +
-      '</div>' +
-      '<div class="course-body">' +
-        (c.note ? '<div class="course-note">' + esc(c.note) + '</div>' : '') +
-        epHtml +
-        '<form class="form-card" data-ep-form="' + c.id + '">' +
-          '<div class="form-row"><label>讲次标题</label><input name="title" required placeholder="例如：第 3 讲 知行合一"></div>' +
-          '<div class="form-row"><label>视频链接 / 出处</label><input name="url" placeholder="https://... 或来源说明"></div>' +
-          '<div class="form-row"><label>备注</label><input name="note" placeholder="发布时间、时间戳、授权状态……"></div>' +
-          '<div class="row">' +
-            '<button type="submit" class="btn">添加讲次</button>' +
-            '<label style="font-size:11px;color:var(--muted);display:flex;align-items:center;gap:5px;min-height:44px">' +
-              '<input type="checkbox" name="verified" style="width:auto;min-height:0"> 我核对过链接' +
-            '</label>' +
-          '</div>' +
-        '</form>' +
-        '<div class="row" style="margin-top:6px">' +
-          '<button class="ghost" data-course-verify="' + c.id + '">' + (c.verified ? '取消核实' : '标记课程已核实') + '</button>' +
-          '<button class="ghost danger" data-course-del="' + c.id + '">删除课程</button>' +
-        '</div>' +
-      '</div>' +
-    '</div>';
-  }).join('');
-  applyCourseFilter();
-}
-
-function applyCourseFilter(){
-  var input = $('#courseSearch');
-  var q = (input ? input.value : '').trim().toLowerCase();
-  var active = $('#courseChips .chip.active');
-  var cat = active ? active.dataset.cat : 'all';
-  var shown = 0;
-  $$('#courseList .course-card').forEach(function(card){
-    var hay = card.innerText.toLowerCase();
-    var show = (!q || hay.indexOf(q) !== -1) && (cat === 'all' || card.dataset.cat === cat);
-    card.style.display = show ? '' : 'none';
-    if(show) shown++;
-  });
-  var empty = $('#courseEmpty');
-  if(empty) empty.style.display = shown ? 'none' : 'block';
-}
-
-function getVerifiedCoursesFor(conceptName){
-  var courses = getCourses();
-  var out = [];
-  courses.forEach(function(c){
-    if(!c.verified) return;
-    if(c.concept && c.concept !== conceptName) return;
-    var eps = (c.episodes || []).filter(function(ep){ return ep.verified; });
-    if(!eps.length) return;
-    out.push({ course: c, episodes: eps });
-  });
-  return out;
-}
-
 /* ---------- 笔记 ---------- */
 
 function renderNotes(){
-  var all = store.get('zx06_notes', []);
+  var all = store.get('zx08_notes', []);
   var list = all.filter(function(n){
     if(noteFilterValue === 'all') return true;
     if(noteFilterValue === '__none__') return !n.concept;
@@ -871,7 +1103,7 @@ function saveNote(){
   var text = el.value.trim();
   if(!text){ el.focus(); return; }
   var concept = extractConceptFromText(text);
-  var list = store.get('zx06_notes', []);
+  var list = store.get('zx08_notes', []);
   var now = new Date().toLocaleString('zh-CN');
 
   if(editingNoteId){
@@ -881,7 +1113,7 @@ function saveNote(){
       list[idx].text = text;
       list[idx].concept = concept;
       list[idx].date = now;
-      store.set('zx06_notes', list);
+      store.set('zx08_notes', list);
       toast('笔记已更新');
       addLog('edit', concept || '', text.slice(0, 24));
     }
@@ -889,7 +1121,7 @@ function saveNote(){
     setEditUI(false);
   }else{
     list.unshift({ id: uid(), text: text, date: now, concept: concept });
-    store.set('zx06_notes', list);
+    store.set('zx08_notes', list);
     toast('笔记已保存');
     addLog('note', concept || '', text.slice(0, 24));
   }
@@ -913,7 +1145,7 @@ function setEditUI(on){
 function renderChat(){
   var box = $('#chat');
   if(!box) return;
-  var history = store.get('zx06_chat', []);
+  var history = store.get('zx08_chat', []);
   if(!history.length){
     box.innerHTML = '';
     addBubble(WELCOME, 'bot', false);
@@ -934,10 +1166,10 @@ function pushChat(role, text, persist){
   box.appendChild(el);
   box.scrollTop = box.scrollHeight;
   if(persist !== false){
-    var history = store.get('zx06_chat', []);
+    var history = store.get('zx08_chat', []);
     history.push({ role: role, text: text });
     if(history.length > 40) history = history.slice(-40);
-    store.set('zx06_chat', history);
+    store.set('zx08_chat', history);
   }
 }
 
@@ -1046,18 +1278,18 @@ function renderDaily(){
 function exportAll(){
   var payload = {
     app: '知行哲学',
-    version: '0.6',
+    version: '0.8',
     exportedAt: new Date().toISOString(),
-    read: store.get('zx06_read', []),
-    notes: store.get('zx06_notes', []),
-    log: store.get('zx06_log', []),
-    courses: store.get('zx06_courses', [])
+    read: store.get('zx08_read', []),
+    notes: store.get('zx08_notes', []),
+    log: store.get('zx08_log', []),
+    courses: store.get('zx08_courses', [])
   };
   var blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
   var url = URL.createObjectURL(blob);
   var a = document.createElement('a');
   a.href = url;
-  a.download = 'zhixing-v06-' + new Date().toISOString().slice(0, 10) + '.json';
+  a.download = 'zhixing-v08-' + new Date().toISOString().slice(0, 10) + '.json';
   document.body.appendChild(a);
   a.click();
   a.remove();
@@ -1067,7 +1299,7 @@ function exportAll(){
 
 function clearAll(){
   if(!window.confirm('将清空笔记、学习记录、已读状态和课程来源（初始课程会恢复）。确定吗？')) return;
-  ['zx06_notes','zx06_log','zx06_read','zx06_chat','zx06_courses','zx05_notes','zx05_log','zx05_read','zx05_chat','zx05_courses','zx04_notes','zx04_read','zxnotes03'].forEach(function(k){
+  ['zx08_notes','zx08_log','zx08_read','zx08_chat','zx08_courses','zx07_notes','zx07_log','zx07_read','zx07_chat','zx07_courses'].forEach(function(k){
     try{ localStorage.removeItem(k); }catch(e){}
   });
   editingNoteId = null;
@@ -1104,6 +1336,9 @@ function bindEvents(){
   var knowledge = $('#knowledge');
   if(knowledge){
     knowledge.addEventListener('click', function(e){
+      var relCourse = e.target.closest('[data-rel-course]');
+      if(relCourse){ openCourse(relCourse.dataset.relCourse); return; }
+
       var rel = e.target.closest('[data-related]');
       if(rel){ renderConceptDetail(rel.dataset.related); return; }
 
@@ -1162,6 +1397,7 @@ function bindEvents(){
       var fd = new FormData(addCourseForm);
       var title = (fd.get('title') || '').toString().trim();
       if(!title){ toast('请填写课程标题'); return; }
+      var concepts = fd.getAll('concept').map(function(x){ return x.toString(); });
       var courses = getCourses();
       courses.unshift({
         id: uid(),
@@ -1170,7 +1406,8 @@ function bindEvents(){
         topic: (fd.get('topic') || '').toString().trim(),
         lecturer: (fd.get('lecturer') || '').toString().trim(),
         platform: (fd.get('platform') || '').toString().trim(),
-        concept: (fd.get('concept') || '').toString(),
+        searchQuery: (fd.get('searchQuery') || title).toString().trim(),
+        concepts: concepts,
         verified: false,
         note: (fd.get('note') || '').toString().trim(),
         episodes: []
@@ -1179,7 +1416,7 @@ function bindEvents(){
       addCourseForm.reset();
       addCourseForm.style.display = 'none';
       renderCourses();
-      addLog('course', '', '添加课程：' + title);
+      addLog('course', concepts.join('、'), '添加课程：' + title);
       toast('课程已添加');
     });
   }
@@ -1195,6 +1432,22 @@ function bindEvents(){
   var courseList = $('#courseList');
   if(courseList){
     courseList.addEventListener('click', function(e){
+      var cc = e.target.closest('[data-course-concept]');
+      if(cc){ renderConceptDetail(cc.dataset.courseConcept); return; }
+
+      var playBtn = e.target.closest('[data-course-play]');
+      if(playBtn){ renderPlayer(playBtn.dataset.coursePlay, -1); return; }
+
+      var epOpen = e.target.closest('[data-ep-open]');
+      if(epOpen){
+        if(e.target.closest('a.ep-url[data-no-play]')) return;
+        if(e.target.closest('button')) return;
+        var cid = epOpen.dataset.epOpen;
+        var idx = parseInt(epOpen.dataset.epIndex, 10);
+        renderPlayer(cid, idx);
+        return;
+      }
+
       var tog = e.target.closest('[data-course-toggle]');
       if(tog){
         var id = tog.dataset.courseToggle;
@@ -1208,13 +1461,13 @@ function bindEvents(){
       if(verify){
         var vid = verify.dataset.courseVerify;
         var list = getCourses();
-        var cc = list.filter(function(x){ return x.id === vid; })[0];
-        if(cc){
-          cc.verified = !cc.verified;
+        var cc2 = list.filter(function(x){ return x.id === vid; })[0];
+        if(cc2){
+          cc2.verified = !cc2.verified;
           saveCourses(list);
           renderCourses();
-          addLog('course', cc.concept || '', (cc.verified ? '核实课程：' : '取消核实：') + cc.title);
-          toast(cc.verified ? '已标记课程为已核实' : '已取消核实');
+          addLog('course', (cc2.concepts || []).join('、'), (cc2.verified ? '核实课程：' : '取消核实：') + cc2.title);
+          toast(cc2.verified ? '已标记课程为已核实' : '已取消核实');
         }
         return;
       }
@@ -1270,6 +1523,7 @@ function bindEvents(){
       var fd = new FormData(form);
       var title = (fd.get('title') || '').toString().trim();
       if(!title){ toast('请填写讲次标题'); return; }
+      var url = (fd.get('url') || '').toString().trim();
       var list = getCourses();
       var c = list.filter(function(x){ return x.id === cid; })[0];
       if(!c) return;
@@ -1277,16 +1531,43 @@ function bindEvents(){
       c.episodes.push({
         id: uid(),
         title: title,
-        url: (fd.get('url') || '').toString().trim(),
+        url: url,
         note: (fd.get('note') || '').toString().trim(),
         verified: fd.get('verified') === 'on'
       });
       saveCourses(list);
       renderCourses();
-      addLog('course', c.concept || '', '添加讲次：' + title);
-      toast('讲次已添加');
+      var pv = parseVideoUrl(url);
+      addLog('course', (c.concepts || []).join('、'), '添加讲次：' + title + (pv ? '（' + platformName(pv.platform) + ' 可播放）' : ''));
+      toast(pv ? '讲次已添加，可播放' : '讲次已添加（未识别到可嵌入链接）');
     });
   }
+
+  /* 播放器事件 */
+  var playerClose = $('#playerClose');
+  if(playerClose) playerClose.addEventListener('click', closePlayer);
+
+  var playerList = $('#playerList');
+  if(playerList){
+    playerList.addEventListener('click', function(e){
+      var item = e.target.closest('[data-pl-index]');
+      if(!item) return;
+      var pos = parseInt(item.dataset.plIndex, 10);
+      var courses = getCourses();
+      var c = courses.filter(function(x){ return x.id === playerState.courseId; })[0];
+      if(!c) return;
+      var list = getPlayableList(c);
+      if(!list[pos]) return;
+      renderPlayer(playerState.courseId, list[pos].idx);
+    });
+  }
+
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape'){
+      var overlay = $('#playerOverlay');
+      if(overlay && overlay.classList.contains('show')) closePlayer();
+    }
+  });
 
   var quick = $('#quickAsk');
   if(quick){
@@ -1308,7 +1589,7 @@ function bindEvents(){
   var clearChat = $('#clearChat');
   if(clearChat){
     clearChat.addEventListener('click', function(){
-      store.set('zx06_chat', []);
+      store.set('zx08_chat', []);
       renderChat();
       toast('对话已清空');
     });
@@ -1339,8 +1620,8 @@ function bindEvents(){
       var del = e.target.closest('[data-note-del]');
       if(del){
         var id = del.dataset.noteDel;
-        var list = store.get('zx06_notes', []).filter(function(n){ return n.id !== id; });
-        store.set('zx06_notes', list);
+        var list = store.get('zx08_notes', []).filter(function(n){ return n.id !== id; });
+        store.set('zx08_notes', list);
         if(editingNoteId === id){ editingNoteId = null; setEditUI(false); var el = $('#noteInput'); if(el) el.value = ''; }
         renderNotes();
         toast('已删除');
@@ -1349,7 +1630,7 @@ function bindEvents(){
       var edit = e.target.closest('[data-note-edit]');
       if(edit){
         var eid = edit.dataset.noteEdit;
-        var notes = store.get('zx06_notes', []);
+        var notes = store.get('zx08_notes', []);
         var n = notes.filter(function(x){ return x.id === eid; })[0];
         if(!n) return;
         editingNoteId = eid;
@@ -1380,18 +1661,13 @@ function bindEvents(){
   if(clearBtn) clearBtn.addEventListener('click', clearAll);
 }
 
-/* ---------- PWA manifest（单文件内联） ---------- */
+/* ---------- PWA manifest ---------- */
 
 function injectManifest(){
   try{
     var manifest = {
-      name: '知行哲学',
-      short_name: '知行',
-      start_url: '.',
-      display: 'standalone',
-      background_color: '#f4f2eb',
-      theme_color: '#315b49',
-      lang: 'zh-CN'
+      name: '知行哲学', short_name: '知行', start_url: '.', display: 'standalone',
+      background_color: '#f4f2eb', theme_color: '#315b49', lang: 'zh-CN'
     };
     var blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
     var link = document.createElement('link');
@@ -1405,10 +1681,10 @@ function hintInstall(){
   try{
     var isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
     var standalone = (navigator.standalone === true) || (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
-    if(isMobile && !standalone && !store.get('zx06_hint', false)){
+    if(isMobile && !standalone && !store.get('zx08_hint', false)){
       setTimeout(function(){
         toast('可点右上角菜单 → 添加到主屏幕');
-        store.set('zx06_hint', true);
+        store.set('zx08_hint', true);
       }, 1400);
     }
   }catch(e){}
@@ -1430,7 +1706,7 @@ function init(){
   renderChat();
   bindEvents();
 
-  var last = store.get('zx06_page', 'home');
+  var last = store.get('zx08_page', 'home');
   if(document.getElementById(last)) go(last, false);
 
   hintInstall();
