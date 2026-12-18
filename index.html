@@ -1349,7 +1349,10 @@ var READINGS = [
     note:'斯多葛的起点不是“想开点”，而是先做一次严格的分栏。分错了栏，情绪就会一直错位。' },
   { id:'r25', topic:'west', concept:'价值重估', quote:'上帝死了！上帝真的死了！是我们杀死了他。', from:'尼采《快乐的科学》第125节',
     trans:'那个曾经作为一切价值根据的“上帝”，已经不再能支撑我们的价值秩序。',
-    note:'这是“疯子”在市场中的呼喊。尼采诊断的是价值根据的崩塌，不是庆祝无神论；接下来的问题是：人如何自己承担意义。' }
+    note:'这是“疯子”在市场中的呼喊。尼采诊断的是价值根据的崩塌，不是庆祝无神论；接下来的问题是：人如何自己承担意义。' },
+  { id:'r26', topic:'chan', concept:'无念无相无住', quote:'照见五蕴皆空，度一切苦厄。', from:'《般若波罗蜜多心经》',
+    trans:'观照到构成身心的五蕴都是因缘所生、没有固定不变的自性，于是度过一切苦厄。',
+    note:'“空”不是什么都没有，而是说一切法依因缘而起、无独立自性。心经全篇二百六十余字，这一句是总纲：先照见，才谈得上度。' }
 ];
 
 /* ================= 每日思考 ================= */
@@ -1466,6 +1469,21 @@ var COURSES = [
       { title:'机缘第七 · 即心即佛', page:18, min:26 },
       { title:'顿渐第八 · 志诚', page:30, min:41 },
       { title:'付嘱第十', page:33, min:64 }
+    ]
+  },
+  {
+    id:'c-xinjing', title:'《心经》讲读', lecturer:'王德峰', category:'chan',
+    bv:'BV17h411N7gb', cover:'心', minutes:225,
+    topic:'照见五蕴皆空 · 般若 · 空性',
+    concepts:['明心见性','无念无相无住','平常心是道'],
+    note:'王德峰课堂录像，共 4 节；第 3 节较长，分上、中、下三段，合计约 3 小时 45 分，带字幕。第三方上传，官方账号另有完整版（BV1mH4y1c7kP）。',
+    episodes:[
+      { title:'第1节', page:1, min:77 },
+      { title:'第2节', page:2, min:39 },
+      { title:'第3节（上）', page:3, min:37 },
+      { title:'第3节（中）', page:4, min:12 },
+      { title:'第3节（下）', page:5, min:17 },
+      { title:'第4节', page:6, min:42 }
     ]
   },
   {
@@ -1596,6 +1614,24 @@ function migrate(){
 
 /* ---------- 课程数据 ---------- */
 
+/* 内置课程内容有更新时改这个版本号，已存快照会按新内容刷新（保留展开状态与自建课程） */
+var COURSE_VERSION = '2026-12-18.1';
+
+function syncBuiltinCourses(){
+  var stored = store.get('zx10_courses', null);
+  if(!stored) return;
+  if(store.get('zx10_courses_ver', '') === COURSE_VERSION) return;
+  var oldById = {};
+  stored.forEach(function(c){ if(c && c.id) oldById[c.id] = c; });
+  var merged = COURSES.map(function(c){
+    var copy = JSON.parse(JSON.stringify(c));
+    if(oldById[c.id] && oldById[c.id].open) copy.open = true;
+    return copy;
+  });
+  store.set('zx10_courses', merged);
+  store.set('zx10_courses_ver', COURSE_VERSION);
+}
+
 function tidyLog(){
   var log = store.get('zx10_log', []);
   var out = [];
@@ -1615,6 +1651,7 @@ function getCourses(){
   if(!stored){
     stored = JSON.parse(JSON.stringify(COURSES));
     store.set('zx10_courses', stored);
+    store.set('zx10_courses_ver', COURSE_VERSION);
   }
   var custom = store.get('zx10_custom_courses', []);
   var all = stored.concat(Array.isArray(custom) ? custom : []);
@@ -3003,6 +3040,7 @@ function hintInstall(){
 function init(){
   migrate();
   tidyLog();
+  syncBuiltinCourses();
   var theme = store.get('zx10_theme', null);
   if(!theme) theme = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
   applyTheme(theme);
