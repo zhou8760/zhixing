@@ -110,6 +110,10 @@ html[data-theme="dark"] .askrow button{color:#12201a}
 textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:11px;background:var(--paper);line-height:1.7;resize:vertical}
 #noteInput{height:125px}
 .note{font-size:10px;color:var(--muted);line-height:1.7;margin:10px 2px}
+.site-footer{margin:24px 16px 8px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:10px;line-height:1.75}
+.site-footer p{margin:0 0 6px}
+.site-footer a{color:var(--green);text-decoration:none;border-bottom:1px dotted var(--line)}
+#about .card p{font-size:12px;line-height:1.8;color:var(--ink)}
 .row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .ghost{border:1px solid var(--line);background:var(--paper);color:var(--green);border-radius:22px;padding:9px 14px;font-size:12px}
 .linkbtn{border:0;background:none;color:var(--gold);font-size:11px;padding:6px 2px;min-height:0}
@@ -426,7 +430,43 @@ blockquote.quote-block{margin:10px 0;padding:14px 16px;background:var(--quote);b
   <input type="file" id="importFile" accept="application/json,.json" style="display:none">
   <p class="note">数据保存在当前设备的浏览器本地存储中。清除浏览器数据或更换设备可能丢失，建议定期导出备份。</p>
 </section>
+
+<section id="about" class="page">
+  <div class="section"><h2>关于本站</h2><span class="muted">非官方 · 学习用途</span></div>
+
+  <div class="card">
+    <p>本站是一个个人做的哲学学习页面，用来把课程、概念、原典、思考练习和个人笔记放在一处。它与王德峰教授、复旦大学及相关课程平台均无隶属或授权关系。</p>
+  </div>
+
+  <h3 style="margin:18px 0 8px;font-size:14px">版权与内容口径</h3>
+  <div class="card">
+    <p>课程视频均为 B 站官方播放器外链，本站不存储、不下载、不转码视频，版权归原作者及权利人所有。</p>
+    <p style="margin-top:8px">引文按通行本录入，个别版本文字、标点可能有差异，已在出处下注明。白话、读法提示、案例与思考题为编者整理，不是学术译文，也不是讲师原话。</p>
+    <p style="margin-top:8px">本站不提供宗教服务，不收费，不接受打赏，也不代表任何宗教团体或学术机构。</p>
+  </div>
+
+  <h3 style="margin:18px 0 8px;font-size:14px">纠错与联系</h3>
+  <div class="card">
+    <p>发现引文错字、出处标注有误、视频失效，或对解读有不同意见，欢迎指出：</p>
+    <p style="margin-top:10px"><a href="https://github.com/zhou8760/zhixing/issues/new" target="_blank" rel="noopener" style="color:var(--green)">在 GitHub 提交纠错 →</a></p>
+    <p style="margin-top:6px"><a href="https://github.com/zhou8760" target="_blank" rel="noopener" style="color:var(--green)">通过 GitHub 联系作者 @zhou8760 →</a></p>
+    <p class="note" style="margin-top:10px">提交时请尽量写明：页面或概念名、原文、你看到的版本与出处。若链接不可用，说明仓库可能已设为私有，可在 GitHub 上搜索 @zhou8760。</p>
+  </div>
+
+  <h3 style="margin:18px 0 8px;font-size:14px">数据与隐私</h3>
+  <div class="card">
+    <p>笔记、已读、观看记录和对话只保存在当前浏览器本地（localStorage），不上传服务器，也没有账号体系。清除浏览器数据会丢失，建议在「学习」页定期导出备份。</p>
+  </div>
+
+  <p class="note" style="margin-top:16px">版本 V1.0 · 内容持续校订中。最后更新：2026 年 12 月。</p>
+</section>
 </main>
+
+<footer class="site-footer">
+  <p>本站为非官方个人学习项目，与王德峰教授及复旦大学无关。课程视频均为 B 站官方播放器外链，版权归原作者所有。</p>
+  <p>引文按通行本录入，白话与解读为编者整理，非原话；如有错误欢迎指正。本站不提供宗教服务，不收费。</p>
+  <p><a href="#/about">关于本站 · 纠错与联系 →</a></p>
+</footer>
 
 <nav>
   <button data-id="home" class="active" aria-current="page"><span>⌂</span>首页</button>
@@ -1473,17 +1513,18 @@ var COURSES = [
   },
   {
     id:'c-xinjing', title:'《心经》讲读', lecturer:'王德峰', category:'chan',
-    bv:'BV17h411N7gb', cover:'心', minutes:225,
+    bv:'BV1mH4y1c7kP', cover:'心', minutes:225,
     topic:'照见五蕴皆空 · 般若 · 空性',
     concepts:['明心见性','无念无相无住','平常心是道'],
-    note:'王德峰课堂录像，共 4 节；第 3 节较长，分上、中、下三段，合计约 3 小时 45 分，带字幕。第三方上传，官方账号另有完整版（BV1mH4y1c7kP）。',
+    note:'默认播放官方账号发布的完整版（约 3 小时 45 分）。另附第三方上传的分节版 6 段，便于分段观看；分节版版权归原作者，若失效可只看官方完整版。',
     episodes:[
-      { title:'第1节', page:1, min:77 },
-      { title:'第2节', page:2, min:39 },
-      { title:'第3节（上）', page:3, min:37 },
-      { title:'第3节（中）', page:4, min:12 },
-      { title:'第3节（下）', page:5, min:17 },
-      { title:'第4节', page:6, min:42 }
+      { title:'官方完整版（3 小时 45 分）', bv:'BV1mH4y1c7kP', page:1, min:225 },
+      { title:'分节版 第1节', bv:'BV17h411N7gb', page:1, min:77 },
+      { title:'分节版 第2节', bv:'BV17h411N7gb', page:2, min:39 },
+      { title:'分节版 第3节（上）', bv:'BV17h411N7gb', page:3, min:37 },
+      { title:'分节版 第3节（中）', bv:'BV17h411N7gb', page:4, min:12 },
+      { title:'分节版 第3节（下）', bv:'BV17h411N7gb', page:5, min:17 },
+      { title:'分节版 第4节', bv:'BV17h411N7gb', page:6, min:42 }
     ]
   },
   {
@@ -1615,7 +1656,7 @@ function migrate(){
 /* ---------- 课程数据 ---------- */
 
 /* 内置课程内容有更新时改这个版本号，已存快照会按新内容刷新（保留展开状态与自建课程） */
-var COURSE_VERSION = '2026-12-18.1';
+var COURSE_VERSION = '2026-12-18.2';
 
 function syncBuiltinCourses(){
   var stored = store.get('zx10_courses', null);
@@ -1679,11 +1720,20 @@ function saveCourses(list){
 
 function courseByBv(bv){
   var hit = null;
-  getCourses().forEach(function(c){ if(c.bv === bv) hit = c; });
+  getCourses().forEach(function(c){
+    if(c.bv === bv) hit = c;
+    else if((c.episodes || []).some(function(e){ return e.bv === bv; })) hit = c;
+  });
   return hit;
 }
-function episodeIndex(course, page){
+function episodeIndex(course, page, bv){
   var idx = 0;
+  if(bv){
+    course.episodes.forEach(function(ep, i){
+      if(ep.bv === bv && Number(ep.page) === Number(page)) idx = i;
+    });
+    if(course.episodes[idx] && course.episodes[idx].bv === bv) return idx;
+  }
   course.episodes.forEach(function(ep, i){ if(Number(ep.page) === Number(page)) idx = i; });
   return idx;
 }
@@ -1805,6 +1855,10 @@ function applyRoute(){
     state.reading = null;
     showPage('knowledge');
     renderKnowledge();
+    return;
+  }
+  if(page === 'about'){
+    showPage('about');
     return;
   }
   if(page === 'assistant'){
@@ -2204,8 +2258,9 @@ function toggleCourse(id){
 function openPlayer(bv, page){
   var c = courseByBv(bv);
   if(!c){ toast('没有找到这门课程'); return; }
-  var idx = episodeIndex(c, page);
-  state.player = { bv: bv, page: Number(c.episodes[idx].page) };
+  var idx = episodeIndex(c, page, bv);
+  var ep = c.episodes[idx];
+  state.player = { bv: ep.bv || bv, page: Number(ep.page) };
   renderPlayer();
 }
 
@@ -2213,19 +2268,20 @@ function renderPlayer(){
   var bv = state.player.bv;
   var c = courseByBv(bv);
   if(!c) return;
-  var idx = episodeIndex(c, state.player.page);
+  var idx = episodeIndex(c, state.player.page, bv);
   var ep = c.episodes[idx];
   state.player.page = Number(ep.page);
+  state.player.bv = ep.bv || bv;
 
   var overlay = $('#playerOverlay');
   overlay.classList.add('show');
   document.body.style.overflow = 'hidden';
 
   $('#playerTitle').textContent = ep.title + ' · ' + c.title;
-  $('#playerOpen').href = biliUrl(bv, ep.page);
+  $('#playerOpen').href = biliUrl(ep.bv || bv, ep.page);
   $('#playerListHead').textContent = c.title;
   $('#playerProgress').textContent = (idx + 1) + ' / ' + c.episodes.length;
-    $('#playerFrameWrap').innerHTML = '<iframe src="' + embedUrl(bv, ep.page) + '" allowfullscreen ' +
+    $('#playerFrameWrap').innerHTML = '<iframe src="' + embedUrl(ep.bv || bv, ep.page) + '" allowfullscreen ' +
     'allow="autoplay; fullscreen; picture-in-picture; encrypted-media" title="' + esc(ep.title) + '"></iframe>';
 
   var watched = watchedSet();
@@ -2242,9 +2298,9 @@ function renderPlayer(){
   $('#prevEp').disabled = idx <= 0;
   $('#nextEp').disabled = idx >= c.episodes.length - 1;
 
-  markWatched(bv, ep.page);
+  markWatched(ep.bv || bv, ep.page);
   addLog('play', (c.concepts || []).join('、'), c.title + ' · ' + ep.title);
-  store.set('zx10_last', { kind:'episode', bv:bv, page:ep.page, title:ep.title, time:new Date().toISOString() });
+  store.set('zx10_last', { kind:'episode', bv: ep.bv || bv, page:ep.page, title:ep.title, time:new Date().toISOString() });
   renderStats();
 
   var cur = $('#playerList .pl-item.current');
@@ -2254,9 +2310,10 @@ function renderPlayer(){
 function stepEpisode(delta){
   var c = courseByBv(state.player.bv);
   if(!c) return;
-  var idx = episodeIndex(c, state.player.page) + delta;
+  var idx = episodeIndex(c, state.player.page, state.player.bv) + delta;
   if(idx < 0 || idx >= c.episodes.length) return;
   state.player.page = Number(c.episodes[idx].page);
+  state.player.bv = c.episodes[idx].bv || state.player.bv;
   renderPlayer();
 }
 
