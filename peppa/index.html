@@ -1,0 +1,1308 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#FFF7EF">
+<title>佩奇跟读星球 · 每日打卡</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Baloo+2:wght@600;700;800&display=swap">
+<style>
+/* ============ 基础 ============ */
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+  --pink:#FF6F91; --pink-d:#E8466F; --pink-l:#FFE3EB; --pink-ll:#FFF1F5;
+  --blue:#63C6EC; --blue-l:#E4F6FE;
+  --yellow:#FFC94A; --yellow-l:#FFF4D8;
+  --green:#4FCF6B; --green-l:#E5F9E8;
+  --purple:#A98BFF; --purple-l:#F0EAFF;
+  --ink:#3E2F2A; --muted:#A98F86; --line:#F4E7DF; --bg:#FFF7EF; --card:#FFFFFF;
+  --shadow:0 10px 0 rgba(233,170,150,.10), 0 16px 34px rgba(180,140,125,.12);
+}
+html,body{margin:0;padding:0}
+body{
+  font-family:'Baloo 2','PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,-apple-system,sans-serif;
+  background:var(--bg); color:var(--ink); overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+body::before{
+  content:""; position:fixed; inset:0; z-index:0; pointer-events:none;
+  background:
+    radial-gradient(680px 420px at 88% -6%, #FFE3EC 0%, rgba(255,227,236,0) 62%),
+    radial-gradient(620px 460px at -10% 12%, #E4F6FE 0%, rgba(228,246,254,0) 60%),
+    radial-gradient(700px 520px at 50% 108%, #FFF4D8 0%, rgba(255,244,216,0) 62%);
+}
+#app{position:relative; z-index:1; max-width:480px; margin:0 auto; min-height:100vh; padding-bottom:104px}
+main{padding:0 16px}
+img{display:block; max-width:100%}
+button{font-family:inherit; border:0; background:none; cursor:pointer; color:inherit}
+
+/* ============ 顶栏 ============ */
+.topbar{
+  position:sticky; top:0; z-index:30; display:flex; align-items:center; gap:10px;
+  padding:14px 18px 12px;
+  background:linear-gradient(180deg,rgba(255,247,239,.98) 55%,rgba(255,247,239,.72) 88%,rgba(255,247,239,0));
+  backdrop-filter:blur(6px);
+}
+.avatar{
+  width:46px; height:46px; border-radius:16px; flex:none;
+  background:linear-gradient(160deg,#FFD9E4,#FFC2D4); display:grid; place-items:center;
+  font-size:26px; box-shadow:0 4px 0 #F5AFC3; animation:bob 2.6s ease-in-out infinite;
+}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+.who{flex:1; min-width:0; line-height:1.15}
+.who b{display:block; font-size:16px; letter-spacing:.2px}
+.who span{font-size:11.5px; color:var(--muted); font-weight:600}
+.pill{
+  display:flex; align-items:center; gap:4px; padding:7px 11px; border-radius:16px;
+  font-weight:800; font-size:13px; background:#fff; box-shadow:0 3px 0 rgba(214,180,166,.35);
+  white-space:nowrap;
+}
+.pill.coin{color:#C98A00; background:linear-gradient(180deg,#FFF8E3,#FFEFC4); box-shadow:0 3px 0 #F2D28A}
+.pill.fire{color:#E8466F; background:linear-gradient(180deg,#FFEFF4,#FFD9E4); box-shadow:0 3px 0 #F5AFC3}
+
+/* ============ 通用卡片 ============ */
+.card{background:var(--card); border-radius:26px; padding:18px; box-shadow:var(--shadow)}
+.sec-title{display:flex; align-items:center; justify-content:space-between; margin:22px 4px 10px}
+.sec-title h3{margin:0; font-size:15.5px; letter-spacing:.3px}
+.sec-title .more{font-size:12.5px; color:var(--muted); font-weight:700}
+.fade{animation:rise .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes rise{from{transform:translateY(12px)}to{transform:none}}
+
+/* ============ 首页 hero ============ */
+.hero{
+  position:relative; overflow:hidden; border-radius:30px; padding:20px 20px 18px;
+  background:linear-gradient(150deg,#FF8FAF 0%,#FF6F91 42%,#FFA76F 100%);
+  color:#fff; box-shadow:0 14px 30px rgba(255,111,145,.34);
+}
+.hero::after{
+  content:""; position:absolute; width:200px; height:200px; right:-60px; top:-80px;
+  background:radial-gradient(circle,rgba(255,255,255,.42),rgba(255,255,255,0) 68%); border-radius:50%;
+}
+.hero .dayline{display:flex; align-items:center; gap:8px; font-weight:800; font-size:12.5px; opacity:.95}
+.hero .dayline .dotw{background:rgba(255,255,255,.26); padding:4px 10px; border-radius:12px}
+.hero h2{margin:10px 0 2px; font-size:27px; letter-spacing:.4px; display:flex; align-items:center; gap:9px}
+.hero h2 .em{font-size:31px; filter:drop-shadow(0 3px 4px rgba(0,0,0,.12))}
+.hero .sub{margin:0; font-size:12.5px; opacity:.9; font-weight:700}
+.dots{display:flex; gap:7px; margin:14px 0 16px}
+.dots i{
+  width:32px; height:9px; border-radius:8px; background:rgba(255,255,255,.32); transition:.3s;
+}
+.dots i.on{background:#fff; box-shadow:0 0 0 2px rgba(255,255,255,.35)}
+.btn-main{
+  width:100%; display:flex; align-items:center; justify-content:center; gap:8px;
+  padding:15px; border-radius:20px; font-size:17px; font-weight:800; letter-spacing:.5px;
+  background:#fff; color:var(--pink-d); box-shadow:0 6px 0 rgba(190,60,90,.28);
+  transition:transform .1s;
+}
+.btn-main:active{transform:translateY(5px); box-shadow:0 1px 0 rgba(190,60,90,.28)}
+.btn-main.done{background:rgba(255,255,255,.22); color:#fff; box-shadow:inset 0 0 0 2px rgba(255,255,255,.6)}
+
+/* ============ 打卡日历 ============ */
+.week{display:flex; gap:8px; justify-content:space-between; margin-top:12px}
+.day{
+  flex:1; border-radius:18px; padding:9px 4px 8px; text-align:center; background:#fff;
+  box-shadow:0 4px 0 #F1E0D8; position:relative; transition:.2s;
+}
+.day b{display:block; font-size:11px; color:var(--muted); font-weight:800}
+.day .ic{font-size:19px; line-height:1.5}
+.day.done{background:linear-gradient(180deg,#E9FBEC,#D7F6DD); box-shadow:0 4px 0 #B7E9C1}
+.day.now{background:linear-gradient(180deg,#FFEFF4,#FFD9E4); box-shadow:0 4px 0 #F5AFC3; transform:translateY(-3px)}
+.day.lock{opacity:.55}
+.day .star{position:absolute; top:-6px; right:-4px; font-size:14px}
+
+/* ============ 统计小块 ============ */
+.tiles{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:12px}
+.tile{background:#fff; border-radius:20px; padding:13px 6px; text-align:center; box-shadow:0 4px 0 rgba(233,209,196,.55)}
+.tile em{display:block; font-style:normal; font-size:21px; font-weight:800; line-height:1.25}
+.tile span{font-size:11px; color:var(--muted); font-weight:700}
+
+/* ============ 奖品目标 ============ */
+.goal{display:flex; align-items:center; gap:13px}
+.goal .g-emoji{width:54px; height:54px; border-radius:18px; background:var(--yellow-l); display:grid; place-items:center; font-size:27px; flex:none}
+.goal .g-main{flex:1; min-width:0}
+.goal .g-main b{font-size:14.5px}
+.goal .g-main p{margin:3px 0 8px; font-size:12px; color:var(--muted); font-weight:600}
+.bar{height:11px; border-radius:9px; background:#F5E9E2; overflow:hidden}
+.bar i{display:block; height:100%; border-radius:9px; background:linear-gradient(90deg,#FFC94A,#FF9F45); width:0; transition:width .8s cubic-bezier(.2,.8,.2,1)}
+
+/* ============ 跟读页 ============ */
+.learn-top{display:flex; align-items:center; gap:10px; padding:6px 2px 12px}
+.iconbtn{
+  width:40px; height:40px; border-radius:14px; background:#fff; display:grid; place-items:center;
+  font-size:18px; box-shadow:0 4px 0 rgba(233,209,196,.6); flex:none;
+}
+.learn-top .lt{flex:1; text-align:center; line-height:1.2}
+.learn-top .lt b{font-size:15px}
+.learn-top .lt span{display:block; font-size:11px; color:var(--muted); font-weight:700}
+.pic{
+  position:relative; border-radius:26px; overflow:hidden; background:#F1EDE8;
+  box-shadow:0 12px 26px rgba(180,140,125,.18); aspect-ratio:16/9;
+}
+.pic img{width:100%; height:100%; object-fit:cover}
+.pic .badge{
+  position:absolute; left:12px; top:12px; padding:5px 11px; border-radius:12px;
+  background:rgba(255,255,255,.9); font-size:11.5px; font-weight:800; color:var(--pink-d);
+  backdrop-filter:blur(4px);
+}
+.pic .playmini{
+  position:absolute; right:12px; bottom:12px; width:44px; height:44px; border-radius:50%;
+  background:rgba(255,255,255,.94); display:grid; place-items:center; font-size:18px;
+  box-shadow:0 6px 16px rgba(0,0,0,.16);
+}
+.sentence{
+  margin-top:14px; background:#fff; border-radius:24px; padding:18px 18px 16px;
+  box-shadow:var(--shadow); position:relative;
+}
+.sentence .cn{font-size:12.5px; color:var(--muted); font-weight:700; margin-top:8px; line-height:1.5}
+.sentence .en{font-size:22px; line-height:1.45; font-weight:800; letter-spacing:.2px}
+.sentence .en w{display:inline-block; transition:.25s; border-radius:6px; padding:0 1px}
+.sentence .en w.hit{color:var(--green); background:var(--green-l)}
+.sentence .en w.miss{color:#C9B7AF}
+.sentence.playing{box-shadow:0 0 0 3px #FFD9E4, var(--shadow)}
+.sentence .idx{position:absolute; right:16px; top:-10px; background:var(--pink); color:#fff; font-size:11px; font-weight:800; padding:4px 10px; border-radius:11px}
+
+/* 录音区 */
+.recwrap{margin-top:18px; display:flex; flex-direction:column; align-items:center; gap:28px}
+.recrow{display:flex; align-items:center; justify-content:center; gap:26px; width:100%}
+.round{
+  width:60px; height:60px; border-radius:50%; background:#fff; display:grid; place-items:center;
+  font-size:23px; box-shadow:0 5px 0 rgba(233,209,196,.7); transition:.15s;
+}
+.round:active{transform:translateY(4px); box-shadow:none}
+.round.off{opacity:.4}
+.mic{
+  position:relative; width:104px; height:104px; border-radius:50%;
+  background:linear-gradient(160deg,#FF8FAF,#FF5C86); color:#fff; font-size:38px;
+  display:grid; place-items:center; box-shadow:0 9px 0 #DB3E67, 0 16px 30px rgba(255,92,134,.4);
+  transition:.15s;
+}
+.mic:active{transform:translateY(6px); box-shadow:0 3px 0 #DB3E67}
+.mic.rec{background:linear-gradient(160deg,#FF5C86,#E8466F); animation:micpulse 1.25s ease-in-out infinite}
+@keyframes micpulse{0%,100%{box-shadow:0 9px 0 #DB3E67,0 0 0 0 rgba(255,92,134,.5)}50%{box-shadow:0 9px 0 #DB3E67,0 0 0 22px rgba(255,92,134,0)}}
+.mic .ring{position:absolute; inset:-8px; border-radius:50%; border:3px solid rgba(255,255,255,.55); opacity:0}
+.mic.rec .ring{animation:ring 1.4s ease-out infinite}
+@keyframes ring{0%{opacity:.9; transform:scale(.92)}100%{opacity:0; transform:scale(1.25)}}
+.mic .lbl{position:absolute; bottom:-27px; left:50%; transform:translateX(-50%); font-size:11.5px; color:var(--muted); font-weight:800; white-space:nowrap}
+.rectip{font-size:12px; margin-top:-6px; color:var(--muted); font-weight:700; height:16px}
+.rectip b{color:var(--pink-d)}
+
+/* 评分卡 */
+.result{margin-top:16px; background:#fff; border-radius:26px; padding:18px; box-shadow:var(--shadow); display:none}
+.result.show{display:block; animation:rise .3s ease}
+.scoreline{display:flex; align-items:center; gap:16px}
+.ringwrap{position:relative; width:112px; height:112px; flex:none}
+.ringwrap svg{transform:rotate(-90deg)}
+.ringwrap .num{
+  position:absolute; inset:0; display:grid; place-items:center; font-size:30px; font-weight:800; color:var(--pink-d);
+}
+.ring-bg{fill:none; stroke:#F7EAE4; stroke-width:11}
+.ring-fg{fill:none; stroke:url(#g1); stroke-width:11; stroke-linecap:round; transition:stroke-dashoffset 1s cubic-bezier(.2,.8,.2,1)}
+.scoretxt h4{margin:0 0 6px; font-size:16px}
+.scoretxt p{margin:0; font-size:12.5px; color:var(--muted); font-weight:700; line-height:1.5}
+.stars{display:flex; gap:5px; margin-top:8px}
+.stars span{font-size:23px; filter:grayscale(1); opacity:.32; transition:.2s}
+.stars span.on{filter:none; opacity:1; animation:pop .4s cubic-bezier(.2,1.6,.4,1) forwards}
+@keyframes pop{0%{transform:scale(.4) rotate(-18deg)}70%{transform:scale(1.22) rotate(6deg)}100%{transform:scale(1)}}
+.subs{margin-top:14px; display:grid; gap:9px}
+.sub{display:flex; align-items:center; gap:10px}
+.sub span{font-size:11.5px; width:52px; color:var(--muted); font-weight:800; flex:none}
+.sub .b{flex:1; height:9px; border-radius:8px; background:#F5E9E2; overflow:hidden}
+.sub .b i{display:block; height:100%; width:0; border-radius:8px; transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.sub b{font-size:11.5px; width:30px; text-align:right; color:var(--ink)}
+.heard{margin-top:12px; font-size:11.5px; color:var(--muted); background:var(--pink-ll); border-radius:14px; padding:9px 12px; font-weight:700; line-height:1.5}
+.resbtns{display:flex; gap:10px; margin-top:14px}
+.btn-ghost,.btn-solid{
+  flex:1; padding:14px; border-radius:18px; font-size:15.5px; font-weight:800; transition:.12s;
+}
+.btn-ghost{background:#F7EFEA; color:#8C6F64; box-shadow:0 5px 0 #E8D8CF}
+.btn-solid{background:linear-gradient(160deg,#FF8FAF,#FF5C86); color:#fff; box-shadow:0 5px 0 #DB3E67}
+.btn-ghost:active,.btn-solid:active{transform:translateY(4px); box-shadow:none}
+
+/* ============ 商城 ============ */
+.balance{
+  border-radius:28px; padding:20px; color:#7A4A00; position:relative; overflow:hidden;
+  background:linear-gradient(150deg,#FFE7A8,#FFC94A 62%,#FFA93F);
+  box-shadow:0 12px 26px rgba(255,169,63,.34);
+}
+.balance h2{margin:6px 0 0; font-size:38px; letter-spacing:.5px; line-height:1}
+.balance p{margin:8px 0 0; font-size:12.5px; font-weight:700; opacity:.82}
+.balance .coinbig{position:absolute; right:-6px; bottom:-14px; font-size:88px; opacity:.22}
+.grid2{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:12px}
+.gift{
+  background:#fff; border-radius:24px; padding:14px 12px 12px; box-shadow:var(--shadow);
+  display:flex; flex-direction:column; align-items:center; text-align:center; position:relative;
+}
+.gift .gi{font-size:38px; line-height:1.2; filter:drop-shadow(0 4px 6px rgba(0,0,0,.08))}
+.gift b{font-size:13.5px; margin-top:6px; line-height:1.3}
+.gift small{font-size:11px; color:var(--muted); font-weight:700; margin-top:2px; min-height:15px}
+.gift .cost{
+  margin-top:9px; font-size:12.5px; font-weight:800; color:#C98A00;
+  background:var(--yellow-l); padding:4px 12px; border-radius:12px;
+}
+.gift .cost.ok{color:#fff; background:linear-gradient(160deg,#FF8FAF,#FF5C86)}
+.gift button{margin-top:9px; width:100%; padding:11px; border-radius:15px; font-weight:800; font-size:13px;
+  background:linear-gradient(160deg,#FF8FAF,#FF5C86); color:#fff; box-shadow:0 4px 0 #DB3E67}
+.gift button:disabled{background:#F3E9E3; color:#C0AAA0; box-shadow:0 4px 0 #E7D8D0}
+.gift button:active:not(:disabled){transform:translateY(3px); box-shadow:none}
+.gift .tag{position:absolute; top:9px; right:9px; font-size:10px; font-weight:800; color:#fff; background:var(--green); padding:3px 8px; border-radius:10px}
+
+/* ============ 我的 ============ */
+.list{background:#fff; border-radius:24px; overflow:hidden; box-shadow:var(--shadow)}
+.li{display:flex; align-items:center; gap:12px; padding:13px 16px; border-bottom:1px solid var(--line)}
+.li:last-child{border-bottom:0}
+.li .ic{width:36px; height:36px; border-radius:13px; display:grid; place-items:center; font-size:18px; flex:none; background:var(--pink-ll)}
+.li .txt{flex:1; min-width:0}
+.li .txt b{display:block; font-size:13.5px}
+.li .txt span{font-size:11px; color:var(--muted); font-weight:700}
+.li .val{font-weight:800; font-size:14px}
+.plus{color:var(--green)} .minus{color:var(--pink-d)}
+.empty{text-align:center; color:var(--muted); font-size:12.5px; padding:22px; font-weight:700}
+.about{font-size:12px; color:var(--muted); line-height:1.85; font-weight:600; padding:16px 18px}
+.about b{color:var(--ink)}
+
+/* ============ 底部导航 ============ */
+.tabbar{
+  position:fixed; bottom:0; left:50%; transform:translateX(-50%); width:100%; max-width:480px; z-index:40;
+  display:flex; padding:10px 14px calc(12px + env(safe-area-inset-bottom));
+  background:linear-gradient(0deg,#FFF7EF 62%,rgba(255,247,239,0));
+}
+.tabbar .inner{
+  width:100%; display:flex; background:#fff; border-radius:26px; padding:7px;
+  box-shadow:0 10px 30px rgba(180,140,125,.20), 0 2px 0 rgba(255,255,255,.6) inset;
+}
+.tab{flex:1; display:flex; flex-direction:column; align-items:center; gap:2px; padding:7px 0; border-radius:19px; transition:.2s; color:#B7A099; font-weight:800; font-size:10.5px}
+.tab i{font-style:normal; font-size:20px; line-height:1.15; filter:grayscale(.55); transition:.2s}
+.tab.on{background:var(--pink-ll); color:var(--pink-d)}
+.tab.on i{filter:none; transform:translateY(-1px) scale(1.08)}
+
+/* ============ 弹层 / toast ============ */
+.toast{
+  position:fixed; left:50%; bottom:118px; transform:translate(-50%,20px); z-index:80;
+  background:rgba(62,47,42,.93); color:#fff; font-size:13px; font-weight:700;
+  padding:11px 18px; border-radius:16px; opacity:0; pointer-events:none; transition:.28s; max-width:86%; text-align:center;
+}
+.toast.show{opacity:1; transform:translate(-50%,0)}
+.mask{
+  position:fixed; inset:0; z-index:90; background:rgba(62,47,42,.45); backdrop-filter:blur(3px);
+  display:none; align-items:center; justify-content:center; padding:24px;
+}
+.mask.show{display:flex; animation:rise .25s ease}
+.sheet{
+  width:100%; max-width:340px; background:#fff; border-radius:28px; padding:24px 20px 20px;
+  text-align:center; box-shadow:0 24px 60px rgba(0,0,0,.28); animation:pop2 .34s cubic-bezier(.2,1.4,.4,1) forwards;
+}
+@keyframes pop2{from{transform:scale(.9)}to{transform:scale(1)}}
+.sheet .big{font-size:52px; line-height:1.2}
+.sheet h3{margin:8px 0 4px; font-size:18px}
+.sheet p{margin:0; font-size:13px; color:var(--muted); font-weight:700; line-height:1.6}
+.coupon{
+  margin:16px 0; border-radius:18px; padding:14px; background:linear-gradient(160deg,#FFF7E3,#FFEFC4);
+  border:2px dashed #F0CE86; text-align:left;
+}
+.coupon b{display:block; font-size:14px; color:#8A5B00}
+.coupon span{font-size:11.5px; color:#B08948; font-weight:800; letter-spacing:1px}
+.sheet > .btn-solid{margin-top:4px; width:100%; flex:none}
+
+/* 庆祝 */
+.celebrate{position:fixed; inset:0; z-index:95; display:none; align-items:center; justify-content:center; pointer-events:none}
+.celebrate.show{display:flex}
+.celebrate .inner{
+  pointer-events:auto; text-align:center; background:#fff; border-radius:32px; padding:28px 26px;
+  margin:24px; box-shadow:0 26px 60px rgba(0,0,0,.28); animation:pop2 .4s cubic-bezier(.2,1.5,.4,1) forwards;
+  max-width:320px;
+}
+.celebrate .inner .big{font-size:58px; animation:bob 1.4s ease-in-out infinite}
+.celebrate .inner h2{margin:8px 0 6px; font-size:21px}
+.celebrate .inner p{margin:0 0 16px; font-size:13px; color:var(--muted); font-weight:700; line-height:1.6}
+.confetti{position:fixed; inset:0; pointer-events:none; z-index:96; overflow:hidden}
+.confetti i{position:absolute; width:9px; height:14px; border-radius:3px; top:-20px; animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(108vh) rotate(560deg); opacity:.9}}
+</style>
+</head>
+<body>
+
+<div id="app">
+  <header class="topbar" id="topbar"></header>
+  <main id="view"></main>
+</div>
+<nav class="tabbar"><div class="inner" id="tabbar"></div></nav>
+
+<audio id="player" preload="auto"></audio>
+<audio id="myplayer" preload="auto"></audio>
+<div class="toast" id="toast"></div>
+<div class="mask" id="mask"><div class="sheet" id="sheet"></div></div>
+<div class="celebrate" id="celebrate"></div>
+<div class="confetti" id="confetti"></div>
+
+<script>
+/* ================= 素材地址（口语星球《小猪佩奇》跟读课 图片/音频） ================= */
+const A = {
+ "p1_1": {
+  "img": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/TiJXbf5yxooxulxV2RPceTI5nvc",
+  "mp3": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/KMiqbkJkcoA6X6xRsq3c43e2nrb"
+ },
+ "p1_2": {
+  "img": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/DwXHbVeyooG5WYxkm2AckxiYnjg",
+  "mp3": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/A0Z4bvImcorU3WxOwYgc7Yk6nKd"
+ },
+ "p1_3": {
+  "img": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/NAaWbOcDnofZAExR3BDcQWoVnzf",
+  "mp3": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/DuCtbZ7xnoOXsNx7NBgcJ9qsnId"
+ },
+ "p1_4": {
+  "img": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/ZN2eb2BP5oqm3vxxC7QcVMeCn7c",
+  "mp3": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/DFRLbAkDXo2bYxxcB5Yc5C5knxg"
+ },
+ "p1_5": {
+  "img": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/K381bI8GJoZ69Yxvbb1cOSYLnnJ",
+  "mp3": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/UloHb807ko2iSlxVRrmcnZEnnpc"
+ },
+ "p2_1": {
+  "img": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/XRnxbosw8oMcY2xgdQNcG6rlnXd",
+  "mp3": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/UjHxbJY2loE5qaxvks8cX4GdnPh"
+ },
+ "p2_2": {
+  "img": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/KeB1bvo44oUuLGx97CUcMIyOnFh",
+  "mp3": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/N7FvbTWOAo2q3JxWEGvc9LlHnyd"
+ },
+ "p2_3": {
+  "img": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Br7PbMji0oNtGixjHX8cTbZKn3d",
+  "mp3": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/NZ7lblDVxoCXd0x65EscK2lVnRO"
+ },
+ "p2_4": {
+  "img": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/PUDVbUx6AoTmApxP1JwcDk40nqd",
+  "mp3": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/DPtObAbieoLN04xTZOpchnKhnOb"
+ },
+ "p2_5": {
+  "img": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/RgyrbSrZpoKvbAxr9SbcUh0Qnjf",
+  "mp3": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/RDWxbE8eIoZdFdxVxeEcmwNenXf"
+ },
+ "p3_1": {
+  "img": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/JNjDbALHmooOePxUDxZckCUMn1f",
+  "mp3": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/YQRgbsRoRoCnmdxzCL9cQhzpnYd"
+ },
+ "p3_2": {
+  "img": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/ZFs9bfbhdo8XvExy6T8cs0mJnMh",
+  "mp3": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Ga66b85vOoPf0Uxv4pzcl1ainhe"
+ },
+ "p3_3": {
+  "img": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/CLwWbIbXwo6BcwxV4XNct3W8nKe",
+  "mp3": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/L92xbS4UbosMGpxbWpVcgKcrnFc"
+ },
+ "p3_4": {
+  "img": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/NqhYbgqhno2wxKxzs93cTyjcndh",
+  "mp3": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/EkK4bYR92oMMRGxKi47cSg9lnQv"
+ },
+ "p3_5": {
+  "img": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/AMxmbEIKjowt9CxqBPgcc3PYnKb",
+  "mp3": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/L8OXbqv34oZchaxDe75c3gUxneg"
+ },
+ "p4_1": {
+  "img": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Yz2YbkcoNoTrRwxmk5XcmpUDnTh",
+  "mp3": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/HKH2bUlLroKBUOxHI0pcjTtwnNh"
+ },
+ "p4_2": {
+  "img": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/QRsYbtQc2onMXWxoyImcsKg6nOf",
+  "mp3": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/OysVbkczmobSHtxBLE2c0alVnOe"
+ },
+ "p4_3": {
+  "img": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/DKcLbX015oNCCJxMyFNcesh0nbg",
+  "mp3": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/HmpQbtOLjowCGAxLrL2cwqj8nog"
+ },
+ "p4_4": {
+  "img": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/O2OVbeL0qoJ9Pzx5OcZc5cB3nkc",
+  "mp3": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/NQXdbqX9DoGSVuxW7c7c0jcsnmh"
+ },
+ "p4_5": {
+  "img": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/P6nmbnGgTocJ0vxULh3c67Dbn77",
+  "mp3": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/WaZIbcoU1ott30xQDKhczYVdnJh"
+ },
+ "p5_1": {
+  "img": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/AxHMboEKGohJ93x8clccAAbsnhh",
+  "mp3": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Zd27bgFfiopKYexJjqKcyBD1nAh"
+ },
+ "p5_2": {
+  "img": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Og0vb82awok0g2x2BGDcQ2fcnfd",
+  "mp3": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/BgrFbgKtCohla6xxM39cr8r5nyg"
+ },
+ "p5_3": {
+  "img": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/N8TUbEDfsoHZY4xwgzLcakcCn5f",
+  "mp3": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/YwORbO9HKoW1GFx3NzNcUzG1nIk"
+ },
+ "p5_4": {
+  "img": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/AO8Sb9t99oNVdFxiIZocbjMOnff",
+  "mp3": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/V58jbCrxDodLdNx31HjcchGAnug"
+ },
+ "p5_5": {
+  "img": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/TszZbS1eMon5w1x6Jdlc0LXvnXy",
+  "mp3": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/V6bpbBH9ho8qMkxeDjYcQXZNnbf"
+ }
+};
+
+/* ================= 七天跟读课程内容 ================= */
+const PLAN = [
+  { day:1, title:'跳泥坑', sub:'Muddy Puddles', emoji:'🌧️', color:'#FF6F91', items:[
+    { a:'p1_1', en:"It's raining, so Peppa and George can't play outside.", cn:'下雨啦，佩奇和乔治不能出去玩。' },
+    { a:'p1_2', en:"The rain has stopped. Let's go out and play!", cn:'雨停啦，我们出去玩吧！' },
+    { a:'p1_3', en:"Peppa loves jumping in muddy puddles.", cn:'佩奇喜欢跳泥坑。' },
+    { a:'p1_4', en:"If you jump in muddy puddles, you must wear your boots.", cn:'想跳泥坑，就要先穿上雨靴哦。' },
+    { a:'p1_5', en:"George loves jumping in muddy puddles, too.", cn:'乔治也喜欢跳泥坑。' }
+  ]},
+  { day:2, title:'吹泡泡', sub:'Bubbles', emoji:'🫧', color:'#63C6EC', items:[
+    { a:'p2_1', en:"Peppa and George are drinking juice with bubbles.", cn:'佩奇和乔治在喝带泡泡的果汁。' },
+    { a:'p2_2', en:"Peppa has a bottle of bubble mixture.", cn:'佩奇有一瓶泡泡水。' },
+    { a:'p2_3', en:"Look! I can make big bubbles!", cn:'看！我能吹出大泡泡！' },
+    { a:'p2_4', en:"Mummy, can we make more bubbles?", cn:'妈妈，我们还能吹更多泡泡吗？' },
+    { a:'p2_5', en:"They go outside to make more bubbles.", cn:'他们跑到外面去吹更多泡泡。' }
+  ]},
+  { day:3, title:'放风筝', sub:'Flying a Kite', emoji:'🪁', color:'#4FCF6B', items:[
+    { a:'p3_1', en:"Daddy Pig has a new kite.", cn:'猪爸爸有一个新风筝。' },
+    { a:'p3_2', en:"Peppa is running with the kite.", cn:'佩奇拉着风筝跑呀跑。' },
+    { a:'p3_3', en:"The kite is still on the ground.", cn:'风筝还躺在地上呢。' },
+    { a:'p3_4', en:"Daddy Pig knows how to fly a kite.", cn:'猪爸爸最会放风筝啦。' },
+    { a:'p3_5', en:"Hooray! The kite is flying high!", cn:'太棒啦！风筝飞得高高的！' }
+  ]},
+  { day:4, title:'下雪啦', sub:'Snow', emoji:'❄️', color:'#6BA8F5', items:[
+    { a:'p4_1', en:"It's snowing! Everything is white.", cn:'下雪啦！到处都是白白的。' },
+    { a:'p4_2', en:"Peppa and George put on their hats and coats.", cn:'佩奇和乔治戴上帽子、穿上外套。' },
+    { a:'p4_3', en:"Let's make a snowman!", cn:'我们来堆一个雪人吧！' },
+    { a:'p4_4', en:"George is making a big snowball!", cn:'乔治在滚一个大大的雪球！' },
+    { a:'p4_5', en:"Peppa loves playing in the snow.", cn:'佩奇最喜欢在雪里玩。' }
+  ]},
+  { day:5, title:'香香煎饼', sub:'Pancakes', emoji:'🥞', color:'#FFA93F', items:[
+    { a:'p5_1', en:"Peppa and George are having pancakes for breakfast.", cn:'佩奇和乔治的早餐是煎饼。' },
+    { a:'p5_2', en:"Mummy Pig is mixing the batter.", cn:'猪妈妈在搅拌面糊。' },
+    { a:'p5_3', en:"Peppa helps Mummy make pancakes.", cn:'佩奇帮妈妈一起做煎饼。' },
+    { a:'p5_4', en:"Wow! The pancake is flying!", cn:'哇！煎饼飞起来啦！' },
+    { a:'p5_5', en:"Yummy! Pancakes are the best!", cn:'真好吃！煎饼最棒了！' }
+  ]},
+  { day:6, title:'大复习', sub:'Review Day', emoji:'🏆', color:'#A98BFF', items:[
+    { a:'p1_3', en:"Peppa loves jumping in muddy puddles.", cn:'佩奇喜欢跳泥坑。' },
+    { a:'p2_1', en:"Peppa and George are drinking juice with bubbles.", cn:'佩奇和乔治在喝带泡泡的果汁。' },
+    { a:'p3_5', en:"Hooray! The kite is flying high!", cn:'太棒啦！风筝飞得高高的！' },
+    { a:'p4_2', en:"Peppa and George put on their hats and coats.", cn:'佩奇和乔治戴上帽子、穿上外套。' },
+    { a:'p5_3', en:"Peppa helps Mummy make pancakes.", cn:'佩奇帮妈妈一起做煎饼。' }
+  ]},
+  { day:7, title:'毕业小舞台', sub:'Final Show', emoji:'🎓', color:'#FF6F91', items:[
+    { a:'p1_1', en:"It's raining, so Peppa and George can't play outside.", cn:'下雨啦，佩奇和乔治不能出去玩。' },
+    { a:'p2_5', en:"They go outside to make more bubbles.", cn:'他们跑到外面去吹更多泡泡。' },
+    { a:'p3_1', en:"Daddy Pig has a new kite.", cn:'猪爸爸有一个新风筝。' },
+    { a:'p4_3', en:"Let's make a snowman!", cn:'我们来堆一个雪人吧！' },
+    { a:'p5_5', en:"Yummy! Pancakes are the best!", cn:'真好吃！煎饼最棒了！' }
+  ]}
+];
+
+const GIFTS = [
+  { id:'g1', emoji:'🐷', name:'小猪贴纸 1 张', desc:'贴在书包上超酷', cost:40 },
+  { id:'g2', emoji:'📺', name:'动画片 15 分钟', desc:'和爸爸妈妈一起看', cost:80 },
+  { id:'g3', emoji:'📖', name:'睡前故事 1 个', desc:'今晚由你点播', cost:100 },
+  { id:'g4', emoji:'🍦', name:'冰淇淋 1 个', desc:'甜甜的奖励', cost:120 },
+  { id:'g5', emoji:'🛝', name:'公园玩 1 小时', desc:'滑梯秋千全都要', cost:180 },
+  { id:'g6', emoji:'👩‍🏫', name:'当一次小老师', desc:'教爸爸妈妈读英语', cost:240 },
+  { id:'g7', emoji:'🎬', name:'周末电影院', desc:'挑一部喜欢的电影', cost:260 },
+  { id:'g8', emoji:'🚗', name:'小汽车玩具', desc:'心愿大奖', cost:300 }
+];
+
+const PASS = 60;
+const KEY = 'peppa-read-planet-v1';
+
+/* ================= 状态 ================= */
+function loadState(){
+  let s = null;
+  try { s = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch(e){}
+  if(!s) s = { points:20, days:{}, ledger:[{ t:Date.now(), v:20, r:'新朋友见面礼' }], redemptions:[], lastDate:'', streak:0, bestStreak:0, recCount:0 };
+  s.days = s.days || {}; s.ledger = s.ledger || []; s.redemptions = s.redemptions || [];
+  return s;
+}
+let S = loadState();
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+function todayStr(){ const d = new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+function dateStr(off){ const d = new Date(); d.setDate(d.getDate()+off); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+function dayRec(n){ if(!S.days[n]) S.days[n] = { scores:{}, done:false, date:'' }; return S.days[n]; }
+function isDone(n){ return !!(S.days[n] && S.days[n].done); }
+function curDay(){ for(const p of PLAN){ if(!isDone(p.day)) return p.day; } return 7; }
+function planOf(n){ return PLAN.find(p => p.day === n); }
+function pts(n){ const r = S.days[n]; if(!r) return 0; return Object.values(r.scores).reduce((a,b)=>a+b,0); }
+
+function addPoints(v, reason){
+  S.points += v;
+  S.ledger.unshift({ t:Date.now(), v, r:reason });
+  if(S.ledger.length > 80) S.ledger.length = 80;
+  save();
+}
+
+/* ================= 小工具 ================= */
+const $ = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+const clamp = (v,a,b) => Math.min(b, Math.max(a, v));
+let toastTimer;
+function toast(msg){
+  const t = $('#toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastTimer); toastTimer = setTimeout(()=>t.classList.remove('show'), 1900);
+}
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+/* 音效 */
+let AC = null;
+function ac(){ if(!AC){ try{ AC = new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } return AC; }
+function beep(freq, dur, type, vol, delay){
+  const c = ac(); if(!c) return;
+  const o = c.createOscillator(), g = c.createGain();
+  o.type = type || 'sine'; o.frequency.value = freq;
+  g.gain.value = 0; o.connect(g); g.connect(c.destination);
+  const t0 = c.currentTime + (delay || 0);
+  g.gain.setValueAtTime(0, t0);
+  g.gain.linearRampToValueAtTime(vol || .07, t0 + .012);
+  g.gain.exponentialRampToValueAtTime(.0001, t0 + (dur || .12));
+  o.start(t0); o.stop(t0 + (dur || .12) + .02);
+}
+const sfx = {
+  tap(){ beep(620, .07, 'triangle', .05); },
+  ok(){ [523,659,784].forEach((f,i)=>beep(f,.16,'sine',.07,i*.09)); },
+  star(){ [784,988,1175,1568].forEach((f,i)=>beep(f,.2,'sine',.06,i*.08)); },
+  win(){ [523,659,784,1046,1318].forEach((f,i)=>beep(f,.28,'sine',.075,i*.12)); },
+  no(){ beep(300,.18,'sine',.06); }
+};
+
+/* 彩带 */
+function confetti(n){
+  const box = $('#confetti'); const cols = ['#FF6F91','#FFC94A','#63C6EC','#4FCF6B','#A98BFF','#FFA93F'];
+  for(let i=0;i<(n||46);i++){
+    const el = document.createElement('i');
+    el.style.left = Math.random()*100 + 'vw';
+    el.style.background = cols[i % cols.length];
+    el.style.animationDuration = (1.3 + Math.random()*1.3) + 's';
+    el.style.animationDelay = (Math.random()*.5) + 's';
+    el.style.width = (6 + Math.random()*7) + 'px';
+    el.style.height = (9 + Math.random()*10) + 'px';
+    el.style.opacity = .9;
+    box.appendChild(el);
+    setTimeout(()=>el.remove(), 3200);
+  }
+}
+
+/* ================= 路由 ================= */
+let route = { name:'home', day:1 };
+function go(name, day){
+  route = { name, day: day || curDay() };
+  closeSheet();
+  window.scrollTo({ top:0 });
+  render();
+}
+function parseHash(){
+  const h = location.hash.replace(/^#\/?/, '');
+  const [n, d] = h.split('/');
+  if(n === 'learn') return { name:'learn', day: clamp(parseInt(d||'1',10), 1, 7) };
+  if(n === 'shop') return { name:'shop' };
+  if(n === 'me') return { name:'me' };
+  return { name:'home' };
+}
+window.addEventListener('hashchange', ()=>{ route = parseHash(); render(); });
+
+/* ================= 顶栏 & 导航 ================= */
+function tabName(){ return route.name; }
+function renderTop(){
+  const tb = $('#topbar');
+  tb.innerHTML = `
+    <div class="avatar">🐷</div>
+    <div class="who"><b>小跟读家</b><span>佩奇跟读星球 · 第 ${curDay()} 天</span></div>
+    <div class="pill coin">⭐<span>${S.points}</span></div>
+    <div class="pill fire">🔥<span>${S.streak}</span></div>`;
+}
+function renderTab(){
+  const cur = tabName();
+  const items = [
+    { k:'home', i:'🏠', t:'打卡' },
+    { k:'learn', i:'🎤', t:'跟读' },
+    { k:'shop', i:'🎁', t:'奖品' },
+    { k:'me', i:'🐷', t:'我的' }
+  ];
+  $('#tabbar').innerHTML = items.map(it => `
+    <button class="tab ${cur === it.k ? 'on' : ''}" data-act="nav" data-k="${it.k}">
+      <i>${it.i}</i><span>${it.t}</span>
+    </button>`).join('');
+}
+
+/* ================= 首页 ================= */
+function ringPct(){
+  const d = curDay(); const r = S.days[d];
+  const got = r ? Object.values(r.scores).filter(v => v >= PASS).length : 0;
+  return got / 5;
+}
+function renderHome(){
+  const d = curDay(); const p = planOf(d); const r = S.days[d];
+  const scores = r ? r.scores : {};
+  const passCount = Object.values(scores).filter(v => v >= PASS).length;
+  const avg = Object.keys(scores).length ? Math.round(Object.values(scores).reduce((a,b)=>a+b,0) / Object.keys(scores).length) : 0;
+  const todayStars = Object.values(scores).reduce((a,v)=>a + starsOf(v), 0);
+  const goalGift = GIFTS.filter(g => g.cost > S.points).sort((a,b)=>a.cost-b.cost)[0] || GIFTS[GIFTS.length-1];
+  const left = Math.max(0, goalGift.cost - S.points);
+  const gPct = clamp(S.points / goalGift.cost * 100, 0, 100);
+
+  const week = PLAN.map(p2 => {
+    const done = isDone(p2.day), now = p2.day === d && !done;
+    return `<div class="day ${done?'done':''} ${now?'now':''} ${(!done && p2.day > d)?'lock':''}">
+      <b>第${p2.day}天</b><div class="ic">${done ? '✅' : (now ? p2.emoji : '🔒')}</div></div>`;
+  }).join('');
+
+  const done = isDone(d);
+  const cta = done ? (d < 7 ? `今天读完啦，明天见 ${planOf(Math.min(d+1,7)).emoji}` : '七天全部完成，太厉害啦 🎉')
+                   : (passCount > 0 ? `继续跟读（${passCount}/5）` : '开始今天跟读');
+
+  $('#view').innerHTML = `
+  <section class="hero fade">
+    <div class="dayline">
+      <span class="dotw">第 ${d} 天 / 共 7 天</span>
+      <span>${done ? '今日已打卡 ✅' : '今日任务 5 句'}</span>
+    </div>
+    <h2><span class="em">${p.emoji}</span>${p.title}</h2>
+    <p class="sub">${p.sub} · 跟着佩奇读英语</p>
+    <div class="dots">${[0,1,2,3,4].map(i => `<i class="${(scores[i]||0) >= PASS ? 'on':''}"></i>`).join('')}</div>
+    <button class="btn-main ${done?'done':''}" data-act="${done?'noop':'learn'}">${done ? '🎉 ' : '🎤 '}${cta}</button>
+  </section>
+
+  <div class="sec-title"><h3>我的打卡日历</h3><span class="more">连续 ${S.streak} 天 🔥</span></div>
+  <div class="week">${week}</div>
+
+  <div class="tiles">
+    <div class="tile"><em>${avg||'-'}</em><span>今日平均分</span></div>
+    <div class="tile"><em>${todayStars}</em><span>今日小星星</span></div>
+    <div class="tile"><em>${passCount}/5</em><span>已读句子</span></div>
+  </div>
+
+  <div class="sec-title"><h3>离奖品还差一点</h3><span class="more" data-act="shop">去兑换 →</span></div>
+  <div class="card goal">
+    <div class="g-emoji">${goalGift.emoji}</div>
+    <div class="g-main">
+      <b>${goalGift.name}</b>
+      <p>还差 <b style="color:var(--pink-d)">${left}</b> 积分就能兑换</p>
+      <div class="bar"><i style="width:${gPct}%"></i></div>
+    </div>
+  </div>
+
+  <div class="sec-title"><h3>怎么玩</h3></div>
+  <div class="card" style="font-size:12.5px;line-height:1.9;color:#7C645B;font-weight:600">
+    1️⃣ 先点 <b style="color:var(--pink-d)">🔊 听范读</b>，听佩奇怎么说<br>
+    2️⃣ 点 <b style="color:var(--pink-d)">🎤 大话筒</b>读一遍，读完自动打分<br>
+    3️⃣ 不满意就 <b style="color:var(--pink-d)">🔁 再读一次</b>，读得越好星星越多<br>
+    4️⃣ 5 句都读完就能 <b style="color:var(--pink-d)">打卡</b>，积分去换奖品
+  </div>`;
+}
+
+/* ================= 评分 ================= */
+function starsOf(v){ return v >= 85 ? 3 : (v >= 65 ? 2 : (v >= 45 ? 1 : 0)); }
+function normWords(t){
+  return String(t || '').toLowerCase()
+    .replace(/[’']/g, "'")
+    .replace(/[^a-z' ]/g, ' ')
+    .split(/\s+/).filter(Boolean);
+}
+function lcs(a, b){
+  const dp = Array.from({length:a.length+1}, ()=>new Array(b.length+1).fill(0));
+  for(let i=1;i<=a.length;i++) for(let j=1;j<=b.length;j++){
+    dp[i][j] = a[i-1] === b[j-1] ? dp[i-1][j-1]+1 : Math.max(dp[i-1][j], dp[i][j-1]);
+  }
+  // 回溯出命中的词
+  const hits = new Set(); let i = a.length, j = b.length;
+  while(i>0 && j>0){
+    if(a[i-1] === b[j-1]){ hits.add(i-1); i--; j--; }
+    else if(dp[i-1][j] >= dp[i][j-1]) i--; else j--;
+  }
+  return { len: dp[a.length][b.length], hits };
+}
+
+/* ================= 跟读页 ================= */
+let L = { day:1, idx:0, playing:false, target:'', audioEl:null };
+let R = { mr:null, stream:null, chunks:[], ctx:null, analyser:null, samples:[], t0:0, timer:0, asr:null, transcript:'', blobUrl:'', dur:0, fallback:false, running:false };
+
+function renderLearn(){
+  const p = planOf(route.day);
+  route.day = p.day;
+  L.day = p.day;
+  const r = dayRec(p.day);
+  const doneIdx = Object.keys(r.scores).map(Number).filter(i => r.scores[i] >= PASS);
+  L.idx = 0;
+  for(let i=0;i<5;i++){ if(!doneIdx.includes(i)){ L.idx = i; break; } }
+
+  $('#view').innerHTML = `
+  <div class="learn-top">
+    <button class="iconbtn" data-act="back">‹</button>
+    <div class="lt"><b>第 ${p.day} 天 · ${p.title}</b><span>${p.sub} · 看图片跟读</span></div>
+    <button class="iconbtn" data-act="steps">${doneIdx.length}/5</button>
+  </div>
+
+  <div class="pic fade">
+    <img id="learnImg" src="" alt="">
+    <div class="badge" id="picBadge">第 1 句 / 共 5 句</div>
+    <button class="playmini" data-act="listen">🔊</button>
+  </div>
+
+  <div class="sentence" id="sentenceBox">
+    <div class="idx" id="sentIdx">1</div>
+    <div class="en" id="enBox"></div>
+    <div class="cn" id="cnBox"></div>
+  </div>
+
+  <div class="recwrap">
+    <div class="recrow">
+      <button class="round" data-act="listen" id="btnListen" title="听范读">🔊</button>
+      <button class="mic" data-act="rec" id="btnMic">
+        <span class="ring"></span>🎤
+        <span class="lbl" id="micLbl">点我说英语</span>
+      </button>
+      <button class="round off" data-act="mine" id="btnMine" title="听我的录音">▶️</button>
+    </div>
+    <div class="rectip" id="rectip">先听一遍，再跟着读哦</div>
+  </div>
+
+  <div class="result" id="result"></div>
+
+  <div style="height:16px"></div>`;
+
+  paintLearn();
+  // 语音识别是否可用提示
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if(!SR) setTimeout(()=>{ if($('#rectip')) $('#rectip').textContent = '这台设备不支持语音识别，将按「响亮 + 完整 + 流利」打分'; }, 600);
+}
+
+function paintLearn(){
+  const p = planOf(L.day);
+  const it = p.items[L.idx];
+  const scores = dayRec(L.day).scores;
+  $('#learnImg').src = A[it.a].img;
+  $('#learnImg').alt = p.title;
+  $('#picBadge').textContent = `第 ${L.idx+1} 句 / 共 5 句`;
+  $('#sentIdx').textContent = L.idx + 1;
+  $('#enBox').innerHTML = it.en.split(/\s+/).map(w => `<w>${esc(w)}</w>`).join(' ');
+  $('#cnBox').textContent = it.cn;
+  const best = scores[L.idx];
+  const tip = $('#rectip');
+  if(best != null && best >= PASS) tip.innerHTML = `这句最好成绩 <b>${best} 分</b>，可以再读一次刷新纪录`;
+  else if(best != null) tip.innerHTML = `上次 <b>${best} 分</b>，再试一次会更棒`;
+  else tip.textContent = '先听一遍，再跟着读哦';
+  $('#result').classList.remove('show');
+  $('#result').innerHTML = '';
+  const bm = $('#btnMine');
+  bm.classList.add('off');
+  if(R.blobUrl && R.blobUrl !== '') bm.classList.remove('off');
+}
+
+/* --- 播放范读 --- */
+function listenRef(){
+  if(!A[planOf(L.day).items[L.idx].a]) return;
+  const url = A[planOf(L.day).items[L.idx].a].mp3;
+  const pl = $('#player');
+  pl.src = url; pl.currentTime = 0;
+  const box = $('#sentenceBox');
+  box.classList.add('playing');
+  pl.onended = ()=> box.classList.remove('playing');
+  pl.play().then(()=>{ sfx.tap(); }).catch(()=>{ toast('音频加载失败，请检查网络'); box.classList.remove('playing'); });
+}
+
+/* --- 录音 --- */
+function setTip(t){ const e = $('#rectip'); if(e) e.innerHTML = t; }
+function micUI(recording){
+  const m = $('#btnMic'); if(!m) return;
+  m.classList.toggle('rec', recording);
+  const lbl = $('#micLbl');
+  if(lbl) lbl.textContent = recording ? '正在听…点一下停' : '点我说英语';
+}
+async function startRec(){
+  if(R.running) return;
+  if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.MediaRecorder){
+    return demoMode('这个浏览器不支持录音功能。');
+  }
+  try{
+    R.stream = await navigator.mediaDevices.getUserMedia({ audio:{ echoCancellation:true, noiseSuppression:true, autoGainControl:true } });
+  }catch(e){
+    return demoMode('浏览器没有允许使用麦克风。');
+  }
+  R.chunks = []; R.samples = []; R.transcript = ''; R.fallback = false; R.running = true;
+  try{
+    R.ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const src = R.ctx.createMediaStreamSource(R.stream);
+    R.analyser = R.ctx.createAnalyser();
+    R.analyser.fftSize = 1024;
+    src.connect(R.analyser);
+    const buf = new Uint8Array(R.analyser.fftSize);
+    const loop = ()=>{
+      if(!R.running) return;
+      R.analyser.getByteTimeDomainData(buf);
+      let sum = 0;
+      for(let i=0;i<buf.length;i++){ const v = (buf[i]-128)/128; sum += v*v; }
+      const rms = Math.sqrt(sum / buf.length);
+      R.samples.push(20*Math.log10(Math.max(rms, 1e-6)));
+      requestAnimationFrame(loop);
+    };
+    loop();
+  }catch(e){}
+  try{
+    const types = ['audio/webm;codecs=opus','audio/webm','audio/mp4','audio/ogg'];
+    const mt = types.find(t => MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(t));
+    R.mr = mt ? new MediaRecorder(R.stream, { mimeType: mt }) : new MediaRecorder(R.stream);
+    R.mr.ondataavailable = e => { if(e.data && e.data.size) R.chunks.push(e.data); };
+    R.mr.onstop = finishRec;
+    R.mr.start();
+  }catch(e){ return demoMode('录音没能正常启动。'); }
+
+  // 语音识别
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if(SR){
+    try{
+      const rec = new SR();
+      rec.lang = 'en-US'; rec.interimResults = true; rec.continuous = true; rec.maxAlternatives = 1;
+      rec.onresult = ev => {
+        let t = '';
+        for(let i=0;i<ev.results.length;i++) t += ev.results[i][0].transcript + ' ';
+        R.transcript = t;
+      };
+      rec.onerror = ()=>{};
+      rec.start(); R.asr = rec;
+    }catch(e){ R.asr = null; }
+  }
+
+  R.t0 = Date.now();
+  R.timer = setInterval(()=>{
+    const s = (Date.now()-R.t0)/1000;
+    setTip(`正在录音… <b>${s.toFixed(1)}s</b>（最多 12 秒）`);
+    if(s > 12) stopRec();
+  }, 100);
+  micUI(true);
+  sfx.tap();
+}
+function stopRec(){
+  if(!R.running) return;
+  R.running = false;
+  clearInterval(R.timer);
+  R.dur = (Date.now() - R.t0) / 1000;
+  try{ if(R.mr && R.mr.state !== 'inactive') R.mr.stop(); else finishRec(); }catch(e){ finishRec(); }
+  try{ if(R.asr) R.asr.stop(); }catch(e){}
+  micUI(false);
+  setTip('小老师在打分…');
+}
+function finishRec(){
+  try{ if(R.stream) R.stream.getTracks().forEach(t => t.stop()); }catch(e){}
+  try{ if(R.ctx && R.ctx.state === 'running') R.ctx.close(); }catch(e){}
+  R.ctx = null;
+  if(R.chunks.length){
+    const blob = new Blob(R.chunks, { type: R.chunks[0].type || 'audio/webm' });
+    if(R.blobUrl) URL.revokeObjectURL(R.blobUrl);
+    R.blobUrl = URL.createObjectURL(blob);
+  }
+  setTimeout(()=>judge(false), 220);
+}
+
+/* 体验模式（无麦克风） */
+function demoMode(msg){
+  R.running = false; R.fallback = true;
+  micUI(false);
+  setTip('麦克风没有打开，可以先听，也可以试试体验模式');
+  const extra = location.protocol === 'file:' || location.protocol === 'http:' && !/^(localhost|127\.0\.0\.1)$/.test(location.hostname)
+    ? '<br><b style="color:#E8466F">小提示：</b>浏览器只在 https 或 localhost 下允许录音。把本页放到网站空间，或在本目录运行 <code>python -m http.server 8000</code> 后用 http://localhost:8000 打开，就可以录音了。'
+    : '';
+  openSheet(`<div class="big">🎤</div><h3>麦克风没有打开</h3>
+    <p>${esc(msg)}<br>点地址栏的锁形／麦克风图标允许使用，<br>或在浏览器新窗口里打开这个页面。${extra}</p>
+    <div class="resbtns">
+      <button class="btn-ghost" data-act="demo-go">先用体验模式</button>
+      <button class="btn-solid" data-act="mic-retry">再试一次</button>
+    </div>`);
+}
+function runDemo(){
+  R.running = false; R.fallback = true;
+  micUI(true);
+  setTip('体验模式：读完这一段后点一下话筒结束');
+  setTimeout(()=>{ micUI(false); judge(true); }, 1500);
+}
+
+function judge(demo){
+  const it = planOf(L.day).items[L.idx];
+  const target = normWords(it.en);
+
+  // 时长参考
+  const refDur = (L.refDur && L.refDur > .5) ? L.refDur : Math.max(2.2, target.length * 0.52);
+  let comp, loud, flu;
+  const s = R.samples.filter(x => isFinite(x));
+  if(s.length && !demo){
+    const avg = s.reduce((a,b)=>a+b,0)/s.length;
+    const voiced = s.filter(v => v > -42).length / s.length;
+    loud = clamp((avg + 52) / 30, 0, 1) * 100;
+    const ratio = R.dur / refDur;
+    comp = 100 - Math.min(100, Math.abs(ratio - 1.04) * 88);
+    flu = clamp((voiced - .12) / .55, 0, 1) * 100;
+  } else {
+    // 体验/无采样：按完成度给中等偏上的分
+    loud = 74 + Math.random()*12;
+    comp = 76 + Math.random()*14;
+    flu = 72 + Math.random()*16;
+  }
+  let pron = null, hits = new Set(), heard = '';
+  if(!demo && R.transcript){
+    const said = normWords(R.transcript);
+    if(said.length){
+      const res = lcs(target, said);
+      const recall = res.len / Math.max(1, target.length);
+      const prec = res.len / Math.max(1, said.length);
+      const f1 = recall > 0 && prec > 0 ? 2*recall*prec/(recall+prec) : 0;
+      pron = clamp(100 * (0.35 + 0.65 * f1), 0, 100);
+      hits = res.hits;
+      heard = R.transcript.trim().replace(/\s+/g,' ');
+    }
+  }
+
+  let score;
+  if(pron != null && !demo) score = 0.55*pron + 0.25*loud + 0.20*comp;
+  else score = 0.45*loud + 0.30*comp + 0.25*flu;
+
+  if(!demo && R.dur < 0.7) score = Math.min(score, 18);
+  score = Math.round(clamp(score, 0, 100));
+  if(demo) score = Math.round(clamp(score, 70, 93));
+
+  const stars = starsOf(score);
+  const firstTime = dayRec(L.day).scores[L.idx] == null;
+  const oldBest = dayRec(L.day).scores[L.idx] || 0;
+
+  // 词高亮
+  const words = $$('#enBox w');
+  words.forEach(w => { w.classList.remove('hit','miss'); });
+  if(hits.size){
+    Array.from(hits).sort((a,b)=>a-b).forEach(i => { if(words[i]) words[i].classList.add('hit'); });
+    words.forEach((w,i)=>{ if(!hits.has(i)) w.classList.add('miss'); });
+  }
+
+  S.recCount = (S.recCount || 0) + 1;
+
+  // 记分（保留最好成绩）
+  if(score >= PASS){
+    const rec = dayRec(L.day);
+    if(score > (rec.scores[L.idx] || 0)){
+      rec.scores[L.idx] = score;
+      rec.date = todayStr();
+      if(firstTime){
+        let gain = 5 + (stars === 3 ? 3 : 0);
+        addPoints(gain, `第${L.day}天 第${L.idx+1}句 跟读达标`);
+      }
+    }
+  } else if(firstTime){
+    const rec = dayRec(L.day);
+    if(!rec.bestLow || score > rec.bestLow) rec.bestLow = score;
+  }
+  save();
+  renderTop();
+
+  showResult(score, stars, { loud, comp, flu, pron, heard, demo });
+  if(score >= PASS){ sfx.ok(); } else { sfx.no(); }
+}
+
+function showResult(score, stars, m){
+  const it = planOf(L.day).items[L.idx];
+  const p = planOf(L.day);
+  const C = 2 * Math.PI * 52;
+  const msgs = score >= 92 ? ['太棒啦！像佩奇一样标准 🎉','这句话你说得特别清楚，三星到手！']
+            : score >= 85 ? ['非常棒！发音很漂亮 ✨','继续保持，再读一次可能就满分啦！']
+            : score >= 65 ? ['读得不错，再响亮一点 👏','慢一点、大声一点，会更像佩奇哦。']
+            : score >= 45 ? ['有进步！再来一次吧 💪','先把每个词读清楚，速度不用太快。']
+            : ['别着急，先听一遍 🔊','跟着佩奇一个词一个词地读，你也可以很棒！'];
+  const best = dayRec(L.day).scores[L.idx];
+  const isLast = L.idx >= 4;
+  const allPass = (()=>{ const sc = Object.assign({}, dayRec(L.day).scores); sc[L.idx] = Math.max(sc[L.idx]||0, score); return [0,1,2,3,4].every(i => (sc[i]||0) >= PASS); })();
+
+  const subRow = (label, val, color) => `
+    <div class="sub"><span>${label}</span><div class="b"><i style="background:${color}" data-w="${Math.round(val)}"></i></div><b>${Math.round(val)}</b></div>`;
+
+  $('#result').innerHTML = `
+    <div class="scoreline">
+      <div class="ringwrap">
+        <svg width="112" height="112" viewBox="0 0 112 112">
+          <defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#FFC94A"/><stop offset="60%" stop-color="#FF6F91"/><stop offset="100%" stop-color="#A98BFF"/>
+          </linearGradient></defs>
+          <circle class="ring-bg" cx="56" cy="56" r="52"></circle>
+          <circle class="ring-fg" id="ringfg" cx="56" cy="56" r="52" stroke-dasharray="${C}" stroke-dashoffset="${C}"></circle>
+        </svg>
+        <div class="num" id="scoreNum">0</div>
+      </div>
+      <div class="scoretxt">
+        <h4>${msgs[0]}</h4>
+        <p>${msgs[1]}${m.demo ? '<br><span style="color:#C98A00">（体验模式：未录音，分数仅作演示）</span>' : ''}</p>
+        <div class="stars">${[0,1,2].map(i => `<span class="${i<stars?'on':''}" style="animation-delay:${i*.12}s">⭐</span>`).join('')}</div>
+      </div>
+    </div>
+    <div class="subs">
+      ${m.pron != null
+        ? subRow('发音', m.pron, 'linear-gradient(90deg,#FFC94A,#FF6F91)') + subRow('响亮', m.loud, 'linear-gradient(90deg,#63C6EC,#4FCF6B)') + subRow('完整', m.comp, 'linear-gradient(90deg,#FFC94A,#FFA93F)')
+        : subRow('响亮', m.loud, 'linear-gradient(90deg,#63C6EC,#4FCF6B)') + subRow('完整', m.comp, 'linear-gradient(90deg,#FFC94A,#FFA93F)') + subRow('流利', m.flu, 'linear-gradient(90deg,#A98BFF,#FF6F91)')}
+    </div>
+    ${m.heard ? `<div class="heard">我听到你说：「${esc(m.heard)}」</div>` : ''}
+    ${best ? `<div class="heard" style="background:#FFF7E3">这句最好成绩：${best} 分 ${'⭐'.repeat(starsOf(best))}</div>` : ''}
+    <div class="resbtns">
+      <button class="btn-ghost" data-act="again">🔁 再读一次</button>
+      <button class="btn-solid" data-act="${allPass ? 'checkin' : 'next'}">${allPass ? '🎯 完成打卡' : (isLast ? '下一句 →' : '下一句 →')}</button>
+    </div>`;
+  $('#result').classList.add('show');
+  $('#btnMine').classList.remove('off');
+
+  // 动起来
+  const ring = $('#ringfg'), num = $('#scoreNum');
+  requestAnimationFrame(()=>{ ring.style.strokeDashoffset = String(C * (1 - score/100)); });
+  $$('#result .sub .b i').forEach(el => { const w = el.dataset.w; requestAnimationFrame(()=>{ el.style.width = w + '%'; }); });
+  let v = 0; const t0 = performance.now();
+  const tick = t => {
+    const k = Math.min(1, (t - t0) / 900);
+    v = Math.round(score * (1 - Math.pow(1-k, 3)));
+    if(num) num.textContent = v;
+    if(k < 1) requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+  if(stars === 3) setTimeout(()=>sfx.star(), 300);
+
+  $('#result').scrollIntoView({ behavior:'smooth', block:'nearest' });
+}
+
+/* --- 打卡 --- */
+function doCheckin(){
+  const p = planOf(L.day);
+  const rec = dayRec(L.day);
+  if(rec.done){ toast('今天已经打卡啦'); return; }
+  const allPass = [0,1,2,3,4].every(i => (rec.scores[i]||0) >= PASS);
+  if(!allPass){ toast('还有句子没读到 60 分哦'); return; }
+
+  rec.done = true; rec.date = todayStr();
+  // 连续天数
+  const t = todayStr();
+  if(S.lastDate === t){ /* 同一天重复，不动 */ }
+  else if(S.lastDate === dateStr(-1)) { S.streak = (S.streak||0) + 1; }
+  else { S.streak = 1; }
+  S.lastDate = t;
+  S.bestStreak = Math.max(S.bestStreak || 0, S.streak);
+
+  addPoints(15, `第${p.day}天 打卡成功`);
+  let bonus = '';
+  if(S.streak === 3){ addPoints(20, '连续打卡 3 天奖励'); bonus = '＋连续 3 天奖励 20 积分！'; }
+  if(S.streak === 7){ addPoints(50, '连续打卡 7 天大奖'); bonus = '＋连续 7 天大奖 50 积分！'; }
+  save();
+  renderTop();
+  sfx.win();
+  confetti(60);
+
+  const avg = Math.round(Object.values(rec.scores).reduce((a,b)=>a+b,0) / 5);
+  const totalStars = Object.values(rec.scores).reduce((a,v)=>a+starsOf(v), 0);
+  const cel = $('#celebrate');
+  cel.innerHTML = `<div class="inner">
+    <div class="big">🎉</div>
+    <h2>第 ${p.day} 天打卡成功！</h2>
+    <p>平均 ${avg} 分 · 共 ${totalStars} 颗小星星<br>${bonus ? '<b style="color:#E8466F">'+bonus+'</b><br>' : ''}已获得 <b style="color:#E8466F">+15</b> 积分</p>
+    <button class="btn-solid" data-act="celebrate-ok" style="width:100%">太棒了！</button>
+  </div>`;
+  cel.classList.add('show');
+}
+
+/* ================= 商城 ================= */
+function renderShop(){
+  const canBuy = GIFTS.map(g => S.points >= g.cost);
+  $('#view').innerHTML = `
+  <div style="height:8px"></div>
+  <section class="balance fade">
+    <div style="font-size:12.5px;font-weight:800;opacity:.8">我的积分</div>
+    <h2>${S.points}</h2>
+    <p>${(()=>{const n=GIFTS.filter(g=>g.cost>S.points).sort((a,b)=>a.cost-b.cost)[0];return n?`再攒 ${n.cost-S.points} 分就能兑换「${n.name}」`:`所有奖品都对你开放啦，随便挑！`;})()}</p>
+    <div class="coinbig">🏅</div>
+  </section>
+
+  <div class="sec-title"><h3>奖品小商店</h3><span class="more">读得越好，攒得越快</span></div>
+  <div class="grid2">
+    ${GIFTS.map((g,i) => `
+      <div class="gift">
+        ${canBuy[i] ? '<div class="tag">可兑换</div>' : ''}
+        <div class="gi">${g.emoji}</div>
+        <b>${g.name}</b><small>${g.desc}</small>
+        <div class="cost ${canBuy[i]?'ok':''}">⭐ ${g.cost}</div>
+        <button data-act="redeem" data-id="${g.id}" ${canBuy[i]?'':'disabled'}>
+          ${canBuy[i] ? '立即兑换' : '还差 ' + (g.cost - S.points)}
+        </button>
+      </div>`).join('')}
+  </div>
+
+  <div class="sec-title"><h3>我的兑换券</h3><span class="more">${S.redemptions.length} 张</span></div>
+  <div class="list">
+    ${S.redemptions.length ? S.redemptions.slice(0,10).map(r => `
+      <div class="li">
+        <div class="ic">🎫</div>
+        <div class="txt"><b>${esc(r.name)}</b><span>${r.date} · 券号 ${esc(r.code)}</span></div>
+        <div class="val" style="font-size:11.5px;color:var(--green)">已使用</div>
+      </div>`).join('') : '<div class="empty">还没有兑换过奖品，去读英语攒积分吧 🎤</div>'}
+  </div>
+
+  <div class="sec-title"><h3>积分怎么赚</h3></div>
+  <div class="card" style="font-size:12.5px;line-height:2;color:#7C645B;font-weight:600">
+    • 每句跟读 ≥60 分：<b style="color:var(--pink-d)">+5 积分</b><br>
+    • 拿到三颗星：<b style="color:var(--pink-d)">再 +3 积分</b><br>
+    • 每天 5 句全读完并打卡：<b style="color:var(--pink-d)">+15 积分</b><br>
+    • 连续打卡 3 天 / 7 天：<b style="color:var(--pink-d)">+20 / +50 积分</b>
+  </div>
+  <div style="height:8px"></div>`;
+}
+function redeem(id, btn){
+  const g = GIFTS.find(x => x.id === id);
+  if(!g) return;
+  if(S.points < g.cost){ toast('积分还不够，再读几句吧'); return; }
+  S.points -= g.cost;
+  const code = 'PEPPA-' + Math.random().toString(36).slice(2,6).toUpperCase();
+  const rec = { id, name: g.name, emoji: g.emoji, cost: g.cost, code, date: todayStr(), ts: Date.now() };
+  S.ledger.unshift({ t: Date.now(), v: -g.cost, r: '兑换：' + g.name });
+  S.redemptions.unshift(rec);
+  save();
+  sfx.win(); confetti(36);
+  openSheet(`
+    <div class="big">${g.emoji}</div>
+    <h3>兑换成功！</h3>
+    <p>把它拿给爸爸妈妈看，<br>就可以领到这个小奖励啦</p>
+    <div class="coupon">
+      <b>${esc(g.name)}</b>
+      <span>券号 ${code} · ${rec.date}</span>
+    </div>
+    <button class="btn-solid" data-act="sheet-close">收好啦</button>
+  `);
+}
+
+/* ================= 我的 ================= */
+function renderMe(){
+  const doneDays = PLAN.filter(p => isDone(p.day)).length;
+  const totalRec = S.recCount || 0;
+  const avgAll = (()=>{
+    let sum = 0, n = 0;
+    Object.values(S.days).forEach(r => Object.values(r.scores||{}).forEach(v => { sum += v; n++; }));
+    return n ? Math.round(sum/n) : 0;
+  })();
+  const dayRows = PLAN.filter(p => isDone(p.day)).reverse().map(p => {
+    const r = S.days[p.day];
+    const avg = Math.round(Object.values(r.scores).reduce((a,b)=>a+b,0) / 5);
+    const st = Object.values(r.scores).reduce((a,v)=>a+starsOf(v),0);
+    return `<div class="li"><div class="ic">${p.emoji}</div>
+      <div class="txt"><b>第 ${p.day} 天 · ${p.title}</b><span>${r.date} 打卡</span></div>
+      <div class="val">${avg} 分</div></div>`;
+  }).join('');
+
+  $('#view').innerHTML = `
+  <div style="height:8px"></div>
+  <div class="tiles" style="margin-top:0">
+    <div class="tile"><em>${doneDays}</em><span>已打卡天数</span></div>
+    <div class="tile"><em>${S.streak}</em><span>连续天数 🔥</span></div>
+    <div class="tile"><em>${avgAll||'-'}</em><span>平均分</span></div>
+  </div>
+  <div class="tiles">
+    <div class="tile"><em>${S.points}</em><span>现有积分</span></div>
+    <div class="tile"><em>${totalRec}</em><span>累计录音</span></div>
+    <div class="tile"><em>${S.bestStreak||S.streak}</em><span>最长连续</span></div>
+  </div>
+
+  <div class="sec-title"><h3>我的打卡记录</h3><span class="more">共 ${doneDays} 天</span></div>
+  <div class="list">${dayRows || '<div class="empty">还没有打卡记录，今天就开始吧 🎤</div>'}</div>
+
+  <div class="sec-title"><h3>积分明细</h3></div>
+  <div class="list">
+    ${S.ledger.length ? S.ledger.slice(0,14).map(l => {
+      const d = new Date(l.t);
+      const ds = `${d.getMonth()+1}月${d.getDate()}日`;
+      return `<div class="li"><div class="ic">${l.v>0?'⭐':'🎁'}</div>
+        <div class="txt"><b>${esc(l.r)}</b><span>${ds}</span></div>
+        <div class="val ${l.v>0?'plus':'minus'}">${l.v>0?'+':''}${l.v}</div></div>`;
+    }).join('') : '<div class="empty">暂无记录</div>'}
+  </div>
+
+  <div class="sec-title"><h3>关于这个页面</h3></div>
+  <div class="card about">
+    <b>跟读内容：</b>来自口语星球《小猪佩奇》跟读课程（Peppa Pig，共 45 集），本页取用前 5 集的图片与原声，编成 7 天打卡计划。<br>
+    <b>怎么打分：</b>允许麦克风后会同时听你的发音，从「发音准确 / 声音响亮 / 完整读完」三方面给分；设备不支持语音识别时，按「响亮 + 完整 + 流利」综合评估。<br>
+    <b>可以重录：</b>同一句想读几遍都可以，只保留最好成绩。<br>
+    <b>数据保存：</b>积分和打卡记录只存在这台设备的浏览器里，不会上传。
+  </div>
+  <div class="card" style="margin-top:12px;display:flex;gap:10px">
+    <button class="btn-ghost" data-act="reset" style="flex:1">重置所有数据</button>
+    <button class="btn-solid" data-act="learn" style="flex:1">继续跟读 🎤</button>
+  </div>
+  <div style="height:10px"></div>`;
+}
+
+/* ================= 弹层 ================= */
+function openSheet(html){ $('#sheet').innerHTML = html; $('#mask').classList.add('show'); }
+function closeSheet(){ $('#mask').classList.remove('show'); }
+$('#mask').addEventListener('click', e => { if(e.target.id === 'mask') closeSheet(); });
+
+/* ================= 渲染 ================= */
+function render(){
+  route = route || parseHash();
+  window.scrollTo(0, 0);
+  renderTop(); renderTab();
+  if(route.name === 'learn') renderLearn();
+  else if(route.name === 'shop') renderShop();
+  else if(route.name === 'me') renderMe();
+  else renderHome();
+}
+
+/* ================= 事件 ================= */
+document.addEventListener('click', e => {
+  const c = ac(); if(c && c.state === 'suspended') c.resume();
+  const el = e.target.closest('[data-act]');
+  if(!el) return;
+  const act = el.dataset.act;
+  if(act === 'nav'){ sfx.tap(); const k = el.dataset.k; if(k === 'learn'){ go('learn', curDay()); } else { go(k); } }
+  else if(act === 'learn'){ sfx.tap(); go('learn', route.day || curDay()); }
+  else if(act === 'shop'){ sfx.tap(); go('shop'); }
+  else if(act === 'back'){ sfx.tap(); go('home'); }
+  else if(act === 'steps'){ sfx.tap(); go('home'); }
+  else if(act === 'listen'){ listenRef(); }
+  else if(act === 'rec'){ if(R.running){ stopRec(); } else { startRec(); } }
+  else if(act === 'mine'){
+    if(!R.blobUrl){ toast('还没有你的录音，先点话筒读一句吧'); return; }
+    const mp = $('#myplayer'); mp.src = R.blobUrl; mp.currentTime = 0; mp.play().catch(()=>{});
+    setTip('🔊 这是你刚才的录音');
+  }
+  else if(act === 'again'){ sfx.tap(); $('#result').classList.remove('show'); startRec(); }
+  else if(act === 'next'){
+    sfx.tap();
+    const r = dayRec(L.day);
+    const pass = [0,1,2,3,4].map(i => (r.scores[i]||0) >= PASS);
+    let next = -1;
+    for(let k=1;k<=5;k++){ const i = (L.idx + k) % 5; if(!pass[i]){ next = i; break; } }
+    if(next < 0){ doCheckin(); return; }
+    L.idx = next; R.blobUrl = ''; paintLearn();
+  }
+  else if(act === 'checkin'){ doCheckin(); }
+  else if(act === 'celebrate-ok'){
+    $('#celebrate').classList.remove('show'); $('#celebrate').innerHTML = '';
+    R.blobUrl = ''; go('home');
+  }
+  else if(act === 'redeem'){ sfx.tap(); redeem(el.dataset.id, el); }
+  else if(act === 'sheet-close'){ closeSheet(); render(); }
+  else if(act === 'mic-retry'){ closeSheet(); startRec(); }
+  else if(act === 'demo-go'){ closeSheet(); runDemo(); }
+  else if(act === 'reset'){
+    openSheet(`<div class="big">🧹</div><h3>要清空所有记录吗？</h3>
+      <p>积分、打卡和兑换券都会消失，<br>小朋友要重新开始哦</p>
+      <div class="resbtns">
+        <button class="btn-ghost" data-act="sheet-close">再想想</button>
+        <button class="btn-solid" data-act="reset-yes">确定清空</button>
+      </div>`);
+  }
+  else if(act === 'reset-yes'){
+    localStorage.removeItem(KEY); S = loadState(); save();
+    closeSheet(); toast('已经重新开始啦'); go('home');
+  }
+  else if(act === 'noop'){ toast('今天已经打卡完成，明天再来玩吧 🙂'); }
+}, false);
+
+document.addEventListener('visibilitychange', ()=>{ if(document.hidden && R.running) stopRec(); });
+
+/* ================= 启动 ================= */
+route = parseHash();
+if(!location.hash) location.hash = '#/home';
+render();
+// 记录参考时长，用于「完整度」评分
+$('#player').addEventListener('loadedmetadata', ()=>{ if(isFinite($('#player').duration)) L.refDur = $('#player').duration; });
+</script>
+</body>
+</html>
+
+
+
+
